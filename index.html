@@ -171,14 +171,19 @@
   <form class="db" id="sugForm" method="dialog">
     <div class="m" id="sugPaused" style="display:none;color:#ffb74d;font-weight:650">⏸ Прийом нових модів тимчасово зупинено. Спробуйте пізніше.</div>
     <h2>Запропонувати мод</h2>
-    <ol class="steps"><li>Заповніть форму нижче й натисніть «Надіслати».</li><li>Відкриється сторінка GitHub із готовим текстом. Увійдіть у свій акаунт (або створіть безкоштовний).</li><li>Додайте ZIP мода й фото: у вікні GitHub під полем опису натисніть «Add files» (або значок скріпки) і виберіть фото з <b>галереї телефона</b>.</li><li>Натисніть зелену кнопку <b>Submit new issue</b>. Пропозицію побачать адміни.</li></ol>
+    <ol class="steps"><li>Заповніть форму нижче й натисніть «Надіслати».</li><li>Відкриється сторінка GitHub із готовим текстом. Увійдіть у свій акаунт (або створіть безкоштовний).</li><li>Виберіть фото з галереї телефона просто тут у формі.</li><li>У вікні GitHub додайте ZIP мода («Add files»).</li><li>Натисніть зелену кнопку <b>Submit new issue</b>. Пропозицію побачать адміни.</li></ol>
     <div class="m">Адмін перевірить мод у грі й, якщо все добре, додасть його в каталог.</div>
     <label>Назва мода</label><input id="sName" maxlength="80" required>
     <label>Посилання на мод (необов'язково, якщо додасте ZIP у вікні GitHub)</label><input id="sLink" type="url" placeholder="https://…">
     <div class="m">ZIP до 25 МБ можна додати файлом у вікні GitHub. Більший мод завантажте в хмару (Google Диск, Mega) і вставте посилання сюди.</div>
     <label>Категорія</label><select id="sCat"></select>
-    <label>Посилання на фото мода (необов'язково, по одному в рядку)</label><textarea id="sPics" rows="3" placeholder="https://…/1.jpg"></textarea>
-    <div class="m">Фото з галереї додаються у вікні GitHub (кнопка «Add files»), тут вставляти лише посилання.</div>
+    <div id="photoBox">
+      <label>Скріншоти мода (до 10)</label>
+      <label class="btn ghost" id="pickBtn" style="display:block;text-align:center;cursor:pointer">📷 Вибрати фото з галереї<input type="file" id="sFiles" accept="image/*" multiple hidden></label>
+      <div id="sThumbs" class="m" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>
+    </div>
+    <textarea id="sPics" rows="3" placeholder="https://…/1.jpg"></textarea>
+    <div class="m" id="picHint">Можна також вставити посилання на фото, по одному в рядку.</div>
     <label>Коментар (необов'язково)</label><textarea id="sNote" rows="3" maxlength="500"></textarea>
     <div class="row"><button class="btn" type="submit">Надіслати</button><button class="btn ghost" type="button" id="sClose">Закрити</button></div>
   </form>
@@ -187,6 +192,7 @@
 <div id="lb"><button class="x" id="lbx" type="button" aria-label="Закрити">✕</button><button class="nav2 prev" type="button">‹</button><img alt=""><button class="nav2 next" type="button">›</button></div>
 
 <script src="config.js"></script>
+<script src="photo.js" onerror="void 0"></script>
 <script src="shared.js?v=20261114"></script>
 <script>
 const $ = (id) => document.getElementById(id);
@@ -331,6 +337,35 @@ $("sugForm").addEventListener("submit", (e) => {
   window.open(url, "_blank", "noopener");
   $("sug").close();
 });
+
+// фото з галереї: стискаємо й вантажимо на imgbb, у заявку йдуть лише посилання
+(() => {
+  const key = window.FS_PHOTO_KEY;
+  if (!key) { $("pickBtn").style.display = "none"; $("sThumbs").style.display = "none"; return; }
+  $("sPics").style.display = "none"; $("picHint").style.display = "none";
+  let urls = [], busy = 0;
+  const draw = () => { $("sThumbs").innerHTML = urls.map((u, i) => `<span style="position:relative"><img src="${u}" style="width:72px;height:72px;object-fit:cover;border-radius:10px"><b data-rm="${i}" style="position:absolute;top:-6px;right:-6px;background:#d1493f;color:#fff;border-radius:50%;width:22px;height:22px;text-align:center;line-height:22px">×</b></span>`).join("") + (busy ? `<span class="m">Завантаження…</span>` : ""); $("sPics").value = urls.join("\n"); };
+  const shrink = (file) => new Promise((res, rej) => {
+    const img = new Image(), u = URL.createObjectURL(file);
+    img.onload = () => { const k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(u); c.toBlob((b) => (b ? res(b) : rej(new Error("fail"))), "image/jpeg", 0.85); };
+    img.onerror = () => rej(new Error("fail")); img.src = u;
+  });
+  $("sThumbs").addEventListener("click", (e) => { const i = e.target.dataset.rm; if (i != null) { urls.splice(Number(i), 1); draw(); } });
+  $("sFiles").addEventListener("change", async (e) => {
+    const files = [...e.target.files].slice(0, 10 - urls.length); e.target.value = "";
+    for (const f of files) {
+      busy++; draw();
+      try {
+        const blob = await shrink(f), fd = new FormData(); fd.append("image", blob, "shot.jpg");
+        const r = await fetch("https://api.imgbb.com/1/upload?key=" + encodeURIComponent(key), { method: "POST", body: fd });
+        const j = await r.json(); if (!j.success) throw new Error("fail");
+        urls.push(j.data.url);
+      } catch { alert("Не вдалося завантажити фото. Спробуйте ще раз."); }
+      busy--; draw();
+    }
+  });
+  $("sugForm").addEventListener("submit", () => { setTimeout(() => { urls = []; draw(); }, 0); });
+})();
 </script>
 <script>
 (async () => {
