@@ -135,10 +135,10 @@
 <nav class="nav"><div class="wrap">
   <a class="brand" href="#top"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V9"/><path d="M12 9c-3 0-5-2-5-5 3 0 5 2 5 5z"/><path d="M12 9c3 0 5-2 5-5-3 0-5 2-5 5z"/><path d="M12 15c-3 0-5-2-5-5 3 0 5 2 5 5z"/><path d="M12 15c3 0 5-2 5-5-3 0-5 2-5 5z"/></svg></span>FS23 <em>ModHub</em></a>
   <div class="links">
-    <a class="on" href="#top">Головна</a><a href="#all">Моди</a><button type="button" data-open="about">Про сайт</button><button type="button" data-open="help">Допомога</button><a class="mod-link" href="review.html" hidden>Адмінам</a>
+    <a class="on" href="#top">Головна</a><a href="#all">Моди</a><button type="button" data-open="about">Про сайт</button><button type="button" data-open="help">Допомога</button><button type="button" class="mineBtn">Мої моди</button><a class="mod-link" href="review.html" hidden>Адмінам</a>
   </div>
   <button class="burger" id="burger" type="button" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <div class="menu" id="menu"><a href="#top">Головна</a><a href="#all">Моди</a><button type="button" data-open="about">Про сайт</button><button type="button" data-open="help">Допомога</button><a class="mod-link" href="review.html" hidden>Адмінам</a></div>
+  <div class="menu" id="menu"><a href="#top">Головна</a><a href="#all">Моди</a><button type="button" data-open="about">Про сайт</button><button type="button" data-open="help">Допомога</button><button type="button" class="mineBtn">Мої моди</button><a class="mod-link" href="review.html" hidden>Адмінам</a></div>
   <div class="nsearch"><input id="q" type="search" placeholder="Пошук модів…" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
 </div></nav>
 
@@ -166,6 +166,16 @@
 </dialog>
 
 <dialog id="info"><div class="db" id="infoBody"></div></dialog>
+
+<dialog id="mine">
+  <div class="db">
+    <h2>Мої моди на перевірці</h2>
+    <div class="m">Вкажіть свій логін GitHub (той, з якого надсилали мод), і побачите лише свої пропозиції та їхній стан.</div>
+    <div class="row" style="margin:8px 0"><input id="mLogin" placeholder="ваш логін GitHub" autocomplete="off" style="flex:1;background:var(--bg2);color:var(--text);border:1px solid var(--line2);border-radius:12px;padding:11px 12px;font:inherit"><button class="btn" type="button" id="mGo">Показати</button></div>
+    <div id="mList"></div>
+    <div class="row"><button class="btn ghost" type="button" id="mClose">Закрити</button></div>
+  </div>
+</dialog>
 
 <dialog id="sug">
   <form class="db" id="sugForm" method="dialog">
@@ -338,6 +348,45 @@ $("sugForm").addEventListener("submit", (e) => {
   $("sug").close();
 });
 
+
+// «Мої моди»: пропозиції конкретної людини за її логіном GitHub (на GitHub вони й так публічні)
+(() => {
+  const API = `${CFG.API_BASE}/repos/${CFG.OWNER}/${CFG.REPO}`;
+  let cfg = { need: 1, list: [] };
+  const get = () => { try { return localStorage.getItem("myLogin") || ""; } catch { return ""; } };
+  const put = (v) => { try { localStorage.setItem("myLogin", v); } catch {} };
+  async function status(q) {
+    if (q.state === "closed") return ["✅ Додано на сайт (або розглянуто)", "ok"];
+    let last = {}, why = {};
+    if (q.comments) {
+      try {
+        const cs = await fetch(`${API}/issues/${q.number}/comments?per_page=100`).then((r) => (r.ok ? r.json() : []));
+        for (const c of cs) { const u = ((c.user && c.user.login) || "").toLowerCase(); if (!cfg.list.includes(u)) continue; const t = (c.body || "").trim(); if (/^(✅|\/ok\b)/i.test(t)) last[u] = "ok"; else if (/^(❌|\/no\b)/i.test(t)) { last[u] = "no"; why[u] = t.replace(/^(❌|\/no)\s*/i, ""); } }
+      } catch {}
+    }
+    const oks = Object.values(last).filter((x) => x === "ok").length, no = Object.keys(last).find((u) => last[u] === "no");
+    if (oks >= cfg.need) return ["✅ Перевірено адмінами, чекає публікації на сайті", "ok"];
+    if (no) return ["❌ Не підійшов" + (why[no] ? ": " + esc(why[no]) : ""), "no"];
+    return ["⏳ На перевірці", "wait"];
+  }
+  async function show() {
+    const login = $("mLogin").value.trim().replace(/^@/, ""); if (!login) return;
+    put(login); $("mList").innerHTML = '<div class="m">Завантаження…</div>';
+    try {
+      cfg = await fetch("moderators.json?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : {})).then((j) => ({ need: Math.max(1, Number(j.need) || 1), list: (j.moderators || []).map((x) => String(x).toLowerCase()) })).catch(() => cfg);
+      const r = await fetch(`${API}/issues?creator=${encodeURIComponent(login)}&state=all&per_page=30`);
+      if (!r.ok) throw new Error("Не вдалося завантажити (" + r.status + ")");
+      const qs = (await r.json()).filter((x) => !x.pull_request && /^\[Мод\]/i.test(x.title));
+      if (!qs.length) { $("mList").innerHTML = '<div class="m">Пропозицій від цього логіна не знайдено. Перевірте, чи правильно написаний логін.</div>'; return; }
+      const sts = await Promise.all(qs.map(status));
+      $("mList").innerHTML = qs.map((q, i) => `<div class="item" style="padding:10px 0;border-top:1px solid var(--line2)"><b>${esc(q.title.replace(/^\[Мод\]\s*/i, ""))}</b><div style="margin-top:4px">${sts[i][0]}</div><a href="${esc(q.html_url)}" target="_blank" rel="noopener" class="m">Відкрити на GitHub</a></div>`).join("");
+    } catch (e) { $("mList").innerHTML = `<div class="m">${esc(e.message)}</div>`; }
+  }
+  document.addEventListener("click", (e) => { if (e.target.closest(".mineBtn")) { $("menu").classList.remove("on"); $("mLogin").value = get(); $("mine").showModal(); if (get()) show(); } });
+  $("mGo").addEventListener("click", show);
+  $("mClose").addEventListener("click", () => $("mine").close());
+  $("mine").addEventListener("click", (e) => { if (e.target === $("mine")) $("mine").close(); });
+})();
 // фото з галереї: стискаємо й вантажимо на imgbb, у заявку йдуть лише посилання
 (() => {
   const key = window.FS_PHOTO_KEY;
