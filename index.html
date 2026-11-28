@@ -135,10 +135,10 @@
 <nav class="nav"><div class="wrap">
   <a class="brand" href="#top"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V9"/><path d="M12 9c-3 0-5-2-5-5 3 0 5 2 5 5z"/><path d="M12 9c3 0 5-2 5-5-3 0-5 2-5 5z"/><path d="M12 15c-3 0-5-2-5-5 3 0 5 2 5 5z"/><path d="M12 15c3 0 5-2 5-5-3 0-5 2-5 5z"/></svg></span>FS23 <em>ModHub</em></a>
   <div class="links">
-    <a class="on" href="#top">Головна</a><a href="#all">Моди</a><button type="button" data-open="about">Про сайт</button><button type="button" data-open="help">Допомога</button><a class="mod-link" href="review.html">Модераторам</a>
+    <a class="on" href="#top">Головна</a><a href="#all">Моди</a><button type="button" data-open="about">Про сайт</button><button type="button" data-open="help">Допомога</button><a class="mod-link" href="review.html" hidden>Адмінам</a>
   </div>
   <button class="burger" id="burger" type="button" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <div class="menu" id="menu"><a href="#top">Головна</a><a href="#all">Моди</a><button type="button" data-open="about">Про сайт</button><button type="button" data-open="help">Допомога</button><a href="review.html">Модераторам</a></div>
+  <div class="menu" id="menu"><a href="#top">Головна</a><a href="#all">Моди</a><button type="button" data-open="about">Про сайт</button><button type="button" data-open="help">Допомога</button><a class="mod-link" href="review.html" hidden>Адмінам</a></div>
   <div class="nsearch"><input id="q" type="search" placeholder="Пошук модів…" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
 </div></nav>
 
@@ -169,15 +169,16 @@
 
 <dialog id="sug">
   <form class="db" id="sugForm" method="dialog">
+    <div class="m" id="sugPaused" style="display:none;color:#ffb74d;font-weight:650">⏸ Прийом нових модів тимчасово зупинено. Спробуйте пізніше.</div>
     <h2>Запропонувати мод</h2>
-    <ol class="steps"><li>Заповніть форму нижче й натисніть «Надіслати».</li><li>Відкриється сторінка GitHub із готовим текстом. Увійдіть у свій акаунт (або створіть безкоштовний).</li><li>Додайте ZIP мода й фото кнопкою «Add files» під полем опису.</li><li>Натисніть зелену кнопку <b>Submit new issue</b>. Пропозицію побачать модератори.</li></ol>
-    <div class="m">Власник перевірить мод у грі й, якщо все добре, додасть його в каталог.</div>
+    <ol class="steps"><li>Заповніть форму нижче й натисніть «Надіслати».</li><li>Відкриється сторінка GitHub із готовим текстом. Увійдіть у свій акаунт (або створіть безкоштовний).</li><li>Додайте ZIP мода й фото: у вікні GitHub під полем опису натисніть «Add files» (або значок скріпки) і виберіть фото з <b>галереї телефона</b>.</li><li>Натисніть зелену кнопку <b>Submit new issue</b>. Пропозицію побачать адміни.</li></ol>
+    <div class="m">Адмін перевірить мод у грі й, якщо все добре, додасть його в каталог.</div>
     <label>Назва мода</label><input id="sName" maxlength="80" required>
     <label>Посилання на мод (необов'язково, якщо додасте ZIP у вікні GitHub)</label><input id="sLink" type="url" placeholder="https://…">
     <div class="m">ZIP до 25 МБ можна додати файлом у вікні GitHub. Більший мод завантажте в хмару (Google Диск, Mega) і вставте посилання сюди.</div>
     <label>Категорія</label><select id="sCat"></select>
     <label>Посилання на фото мода (необов'язково, по одному в рядку)</label><textarea id="sPics" rows="3" placeholder="https://…/1.jpg"></textarea>
-    <div class="m">Або додайте фото прямо у вікні GitHub: кнопка «Add files» чи вставте/перетягніть їх у поле опису.</div>
+    <div class="m">Фото з галереї додаються у вікні GitHub (кнопка «Add files»), тут вставляти лише посилання.</div>
     <label>Коментар (необов'язково)</label><textarea id="sNote" rows="3" maxlength="500"></textarea>
     <div class="row"><button class="btn" type="submit">Надіслати</button><button class="btn ghost" type="button" id="sClose">Закрити</button></div>
   </form>
@@ -305,8 +306,22 @@ fetch("mods.json?t=" + Date.now(), { cache: "no-store" })
 // ---------- пропозиції модів від відвідувачів (через GitHub Issues) ----------
 const CFG = window.FS_CONFIG;
 $("sCat").innerHTML = '<option value="">— не знаю —</option>' + FS.CATEGORIES.map((c) => `<option value="${c.name}">${c.title}</option>`).join("");
-$("sugBtn").addEventListener("click", () => $("sug").showModal());
-$("sugBtn2").addEventListener("click", () => $("sug").showModal());
+let paused = false;
+const openSug = () => { $("sugPaused").style.display = paused ? "" : "none"; [...$("sugForm").elements].forEach((el) => { if (el.id !== "sClose") el.disabled = paused; }); $("sug").showModal(); };
+$("sugBtn").addEventListener("click", openSug);
+$("sugBtn2").addEventListener("click", openSug);
+(async () => {
+  try {
+    const m = await fetch("moderators.json?t=" + Date.now(), { cache: "no-store" }).then((r) => (r.ok ? r.json() : {}));
+    const list = (m.moderators || []).map((x) => String(x).toLowerCase());
+    if (m.open === false) paused = true;
+    else if (list.length) {
+      const is = await fetch(`${CFG.API_BASE}/repos/${CFG.OWNER}/${CFG.REPO}/issues?state=open&per_page=50`).then((r) => (r.ok ? r.json() : []));
+      paused = is.some((x) => !x.pull_request && /^\[Пауза\]/i.test(x.title) && x.user && list.includes(x.user.login.toLowerCase()));
+    }
+    if (paused) document.querySelectorAll("#sugBtn, #sugBtn2").forEach((b) => { b.textContent = "⏸ Прийом модів зупинено"; });
+  } catch {}
+})();
 $("sClose").addEventListener("click", () => $("sug").close());
 $("sug").addEventListener("click", (e) => { if (e.target === $("sug")) $("sug").close(); });
 $("sugForm").addEventListener("submit", (e) => {
@@ -316,6 +331,19 @@ $("sugForm").addEventListener("submit", (e) => {
   window.open(url, "_blank", "noopener");
   $("sug").close();
 });
+</script>
+<script>
+(async () => {
+  try {
+    const tk = localStorage.getItem("modTk"); if (!tk) return;
+    const [u, m] = await Promise.all([
+      fetch("https://api.github.com/user", { headers: { Authorization: "Bearer " + tk } }).then((r) => (r.ok ? r.json() : null)),
+      fetch("moderators.json?t=" + Date.now(), { cache: "no-store" }).then((r) => r.json()),
+    ]);
+    if (u && (m.moderators || []).map((x) => String(x).toLowerCase()).includes(u.login.toLowerCase()))
+      document.querySelectorAll(".mod-link").forEach((a) => (a.hidden = false));
+  } catch {}
+})();
 </script>
 </body>
 </html>

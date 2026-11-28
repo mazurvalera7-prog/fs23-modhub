@@ -106,13 +106,14 @@
     <h2>Пропозиції від людей</h2>
     <div class="panel" id="reqs"><div class="m">Натисніть «Оновити», щоб побачити пропозиції.</div></div>
     <button type="button" id="reqRefresh" style="margin:10px 0 6px">Оновити пропозиції</button>
-    <label style="display:flex;align-items:center;margin:0 0 14px"><input type="checkbox" id="onlyOk"> Показувати лише підтверджені модераторами</label>
-    <h2>Модератори</h2>
+    <label style="display:flex;align-items:center;margin:0 0 14px"><input type="checkbox" id="onlyOk"> Показувати лише підтверджені адмінами</label>
+    <h2>Адміни</h2>
     <div class="panel" id="modsBox">
-      <div class="hint">Модератори не мають доступу до репозиторію. Вони перевіряють мод у грі й залишають під пропозицією коментар «✅ …» (все добре) або «❌ …» (не підходить). Рахуються лише ті, чиї логіни GitHub є в цьому списку.</div>
+      <div class="hint">Адміни не мають доступу до репозиторію. Вони перевіряють мод у грі й підтверджують його кнопкою на сторінці review.html. Рахуються лише ті, чиї логіни GitHub є в цьому списку.</div>
       <div id="modsList" class="m" style="margin:8px 0"></div>
-      <div class="row"><div style="flex:3"><input id="modLogin" placeholder="логін GitHub модератора"></div><div style="flex:1"><button type="button" id="modAdd" style="margin:0;width:100%">Додати</button></div></div>
+      <div class="row"><div style="flex:3"><input id="modLogin" placeholder="логін GitHub адміна"></div><div style="flex:1"><button type="button" id="modAdd" style="margin:0;width:100%">Додати</button></div></div>
       <div id="modApps" style="margin:10px 0"></div>
+      <div id="pauseBox" style="margin:10px 0"></div>
       <label>Скільки підтверджень потрібно</label>
       <select id="modNeed"><option>1</option><option>2</option><option>3</option></select>
     </div>
@@ -773,8 +774,8 @@ function parseReq(issue) {
 }
 // статус пропозиції за коментарями модераторів: «✅…» підтверджує, «❌…» відхиляє (рахується остання думка кожного)
 async function loadMods() {
-  try { const f = await getFile("moderators.json"); const j = f && f.text ? JSON.parse(f.text) : {}; return { sha: f && f.sha, need: Math.max(1, Number(j.need) || 1), list: (j.moderators || []).map((x) => String(x).toLowerCase()) }; }
-  catch { return { sha: null, need: 1, list: [] }; }
+  try { const f = await getFile("moderators.json"); const j = f && f.text ? JSON.parse(f.text) : {}; return { sha: f && f.sha, open: j.open !== false, need: Math.max(1, Number(j.need) || 1), list: (j.moderators || []).map((x) => String(x).toLowerCase()) }; }
+  catch { return { sha: null, open: true, need: 1, list: [] }; }
 }
 async function reqStatus(issue, mods) {
   const st = { ok: [], no: [], need: mods.need };
@@ -853,12 +854,15 @@ $("reqPick").addEventListener("change", async () => {
 });
 
 function renderMods() {
-  $("modsList").innerHTML = modsCfg.list.length ? modsCfg.list.map((u) => `<span class="tag" style="display:inline-block;background:#24303b;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0">${esc(u)} <a href="#" data-rm="${esc(u)}" style="color:#e57373;text-decoration:none">✕</a></span>`).join("") : "Модераторів ще немає";
+  $("modsList").innerHTML = modsCfg.list.length ? modsCfg.list.map((u) => `<span class="tag" style="display:inline-block;background:#24303b;border-radius:999px;padding:2px 10px;margin:0 6px 6px 0">${esc(u)} <a href="#" data-rm="${esc(u)}" style="color:#e57373;text-decoration:none">✕</a></span>`).join("") : "Адмінів ще немає";
   $("modNeed").value = String(modsCfg.need);
+  const open = modsCfg.open !== false;
+  $("pauseBox").innerHTML = `<div class="hint">Прийом пропозицій від людей: <b>${open ? "відкрито" : "зупинено"}</b>. ${open ? "" : "На сайті пропозиції не приймаються, кнопка захована."}</div><button type="button" id="pauseBtn">${open ? "⏸ Зупинити прийом модів" : "▶ Відновити прийом модів"}</button>`;
+  $("pauseBtn").onclick = async () => { modsCfg.open = !open; try { await saveMods(); } catch (e) { modsCfg.open = open; alert(e.message); } renderMods(); };
 }
 async function saveMods() {
   const f = await getFile("moderators.json");
-  await putFile("moderators.json", textToB64(JSON.stringify({ need: modsCfg.need, moderators: modsCfg.list }, null, 2) + "\n"), f && f.sha, "Оновлено модераторів");
+  await putFile("moderators.json", textToB64(JSON.stringify({ open: modsCfg.open !== false, need: modsCfg.need, moderators: modsCfg.list }, null, 2) + "\n"), f && f.sha, "Оновлено модераторів");
 }
 $("modAdd").addEventListener("click", async () => {
   const u = $("modLogin").value.trim().replace(/^@/, "").toLowerCase();
@@ -937,7 +941,7 @@ async function enter() {
 $("enter").addEventListener("click", enter);
 $("tok").addEventListener("keydown", (e) => { if (e.key === "Enter") enter(); });
 $("logout").addEventListener("click", () => { store.del("fs23_gh_token"); location.reload(); });
-$("autoInfo").textContent = "Версія адмінки: v16 (автокатегорія). Виберіть ZIP мода: з нього підставляться дані й категорія.";
+$("autoInfo").textContent = "Версія адмінки: v17 (автокатегорія, пауза). Виберіть ZIP мода: з нього підставляться дані й категорія.";
 $("category").innerHTML = '<option value="">— оберіть категорію —</option>' + FS.CATEGORIES.map((c) => `<option value="${c.name}">${esc(c.title)} (${c.name})</option>`).join("");
 if (store.get("fs23_gh_token")) enter();
 </script>

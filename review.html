@@ -34,27 +34,29 @@
 </head>
 <body>
 <main>
-  <h1>Перевірка <span>модів</span></h1>
-  <div class="m">Панель модератора: тут видно, які моди чекають перевірки, а які вже підтверджені чи вже є в каталозі.</div>
+  <h1>Адмін-панель <span>модів</span></h1>
+  <div class="m">Панель адміна: тут видно, які моди чекають перевірки, а які вже підтверджені чи вже є в каталозі.</div>
 
   <div class="box" id="login"></div>
 
-  <details class="box"><summary><b>Як перевіряти мод</b></summary>
+  <details class="box" id="guide"><summary><b>Як перевіряти мод</b></summary>
     <ol>
       <li>На вкладці «Чекають» оберіть мод. Скачайте його за посиланням чи прикріпленим ZIP і покладіть у папку модів гри.</li>
       <li>Запустіть гру й перевірте: мод з'являється, помилок немає, працює як описано.</li>
       <li>Натисніть <b>✅ Усе працює</b> або <b>❌ Не підходить</b> (і вкажіть причину). Власник побачить вашу відповідь у своїй панелі.</li>
     </ol>
-    <div class="m" style="margin-top:6px">Враховуються лише відповіді людей зі списку модераторів. Мод надіслала стороння людина, тому скачуйте лише файли зі списку на цій сторінці й не запускайте нічого, крім самого мода.</div>
+    <div class="m" style="margin-top:6px">Враховуються лише відповіді людей зі списку адмінів. Мод надіслала стороння людина, тому скачуйте лише файли зі списку на цій сторінці й не запускайте нічого, крім самого мода.</div>
   </details>
 
+  <div class="box" id="gate"><b>Тільки для адмінів</b><div class="m" style="margin-top:4px">Увійдіть своїм токеном. Якщо ви ще не адмін, подайте заявку внизу сторінки.</div></div>
+  <div class="box" id="pause" style="display:none"></div>
   <div class="tabs" id="tabs"></div>
   <div id="list"><div class="m">Завантаження…</div></div>
 
-  <div class="box"><b>Ще не модератор?</b>
+  <div class="box"><b>Ще не адмін?</b>
     <div class="m" style="margin:4px 0 8px">Подайте заявку: вона відкриється на GitHub, її побачить власник сайту.</div>
     <input id="about" maxlength="200" placeholder="Коротко про себе (необов'язково)" class="tk">
-    <a class="btn" id="apply" href="#" target="_blank" rel="noopener">Подати заявку на модератора</a>
+    <a class="btn" id="apply" href="#" target="_blank" rel="noopener">Подати заявку на адміна</a>
   </div>
 </main>
 <script src="config.js"></script>
@@ -63,7 +65,7 @@
 const CFG = window.FS_CONFIG, RP = `${CFG.API_BASE}/repos/${CFG.OWNER}/${CFG.REPO}`, $ = (id) => document.getElementById(id);
 const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const store = { get() { try { return localStorage.getItem("modTk") || ""; } catch { return ""; } }, set(v) { try { localStorage.setItem("modTk", v); } catch {} }, del() { try { localStorage.removeItem("modTk"); } catch {} } };
-let token = store.get(), me = "", mods = { need: 1, list: [] }, items = [], catalog = [], tab = "wait";
+let token = store.get(), me = "", pauseIssue = null, mods = { need: 1, list: [], open: true }, items = [], catalog = [], tab = "wait";
 const api = (path, opt = {}) => fetch(path.startsWith("http") ? path : RP + path, { ...opt, headers: { Accept: "application/vnd.github+json", ...(token ? { Authorization: "Bearer " + token } : {}), ...(opt.headers || {}) } });
 
 function parse(issue) {
@@ -97,7 +99,7 @@ const group = (q) => (isOk(q) ? "ok" : q.v.no.length ? "no" : "wait");
 function renderLogin() {
   const isMod = me && mods.list.includes(me.toLowerCase());
   $("login").innerHTML = me
-    ? `<div>Ви увійшли як <b>${esc(me)}</b>${isMod ? " (модератор)" : ' <span class="m">— вас ще немає в списку модераторів, ваші відповіді не враховуються</span>'}</div><button class="btn sec" id="out" style="margin-top:8px">Вийти</button>`
+    ? `<div>Ви увійшли як <b>${esc(me)}</b>${isMod ? " (адмін)" : ' <span class="m">— вас ще немає в списку адмінів, ваші відповіді не враховуються</span>'}</div><button class="btn sec" id="out" style="margin-top:8px">Вийти</button>`
     : `<b>Вхід для швидкого підтвердження</b>
        <div class="m" style="margin:6px 0">Це робиться один раз, займає хвилину:</div>
        <ol style="margin:0 0 8px;padding-left:20px">
@@ -108,7 +110,7 @@ function renderLogin() {
        </ol>
        <a class="btn" href="https://github.com/settings/tokens/new?scopes=public_repo&description=FS23%20moderator" target="_blank" rel="noopener" style="margin-bottom:8px">1. Створити токен на GitHub</a>
        <input class="tk" id="tk" placeholder="Вставте сюди токен (ghp_…)" autocomplete="off"><button class="btn" id="in">Увійти</button>
-       <div class="m" style="margin-top:6px">Без входу теж можна: кнопки відкриють пропозицію на GitHub, де треба написати коментар, що починається з ✅ або ❌.</div>`;
+       `;
   if (me) $("out").onclick = () => { store.del(); token = ""; me = ""; renderLogin(); render(); };
   else $("in").onclick = async () => {
     const t = $("tk").value.trim(); if (!t) return; token = t;
@@ -123,6 +125,18 @@ function renderTabs() {
   $("tabs").innerHTML = T.map(([k, t, n]) => `<button class="tab ${tab === k ? "on" : ""}" data-t="${k}">${t} <span class="n">${n}</span></button>`).join("");
 }
 function render() {
+  const isMod = me && mods.list.includes(me.toLowerCase());
+  $("tabs").style.display = $("list").style.display = $("guide").style.display = isMod ? "" : "none";
+  $("pause").style.display = isMod ? "" : "none";
+  if (isMod) {
+    const off = mods.open === false;
+    $("pause").innerHTML = off ? "⏸ Прийом модів зупинено власником сайту. Новий мод ніхто не надішле." : pauseIssue
+      ? `⏸ Прийом модів зупинено. <button class="btn yes" id="pauseBtn" style="margin-top:8px">▶ Відновити прийом</button>`
+      : `Прийом модів від людей відкрито. Якщо перевірок забагато, зупиніть його. <button class="btn no" id="pauseBtn" style="margin-top:8px">⏸ Зупинити прийом</button>`;
+    const pb = $("pauseBtn"); if (pb) pb.onclick = togglePause;
+  }
+  $("gate").style.display = isMod ? "none" : "";
+  if (!isMod) return;
   renderTabs();
   if (tab === "cat") {
     $("list").innerHTML = catalog.length ? catalog.map((m) => `<div class="item done"><div class="t">${esc(m.title)}</div><div class="m">${esc(m.author || "")} · v${esc(m.version || "")}</div><div class="st">✔ Уже в каталозі</div></div>`).join("") : '<div class="m">У каталозі ще немає модів.</div>';
@@ -140,7 +154,8 @@ function render() {
       ${q.pics.length ? `<div class="pics">${q.pics.map((u) => `<img src="${esc(u)}" loading="lazy" alt="">`).join("")}</div>` : ""}
       <div class="st">${isOk(q) ? "✅ Підтвердили: " + esc(q.v.ok.join(", ")) : q.v.no.length ? "❌ Відхилили: " + esc(q.v.no.join(", ")) : "⏳ Чекає перевірки"}${q.v.ok.length && !isOk(q) ? ` · ${q.v.ok.length} з ${mods.need}` : ""}</div>
       ${mine ? `<div class="me">Ваша відповідь: ${mine === "ok" ? "✅ усе працює" : "❌ не підходить"}</div>` : ""}
-      <div class="act"><button class="btn yes" data-v="ok" data-n="${q.n}">✅ Усе працює</button><button class="btn no" data-v="no" data-n="${q.n}">❌ Не підходить</button><a class="btn sec" style="background:transparent;border:1px solid var(--line)" href="${esc(q.url)}" target="_blank" rel="noopener">Відкрити на GitHub</a></div>
+      ${me && !mods.list.includes(me.toLowerCase()) ? '<div class="m">Ви не в списку адмінів, тому відповідати не можете. Подайте заявку внизу сторінки.</div>' : ""}
+      <div class="act" ${me && !mods.list.includes(me.toLowerCase()) ? 'style="display:none"' : ""}><button class="btn yes" data-v="ok" data-n="${q.n}">✅ Усе працює</button><button class="btn no" data-v="no" data-n="${q.n}">❌ Не підходить</button><a class="btn sec" style="background:transparent;border:1px solid var(--line)" href="${esc(q.url)}" target="_blank" rel="noopener">Відкрити на GitHub</a></div>
     </div>`;
   }).join("") : '<div class="m">Тут поки що нічого немає.</div>';
 }
@@ -148,7 +163,8 @@ document.addEventListener("click", async (e) => {
   const t = e.target.closest(".tab"); if (t) { tab = t.dataset.t; return render(); }
   const b = e.target.closest("button[data-v]"); if (!b) return;
   const q = items.find((x) => x.n === Number(b.dataset.n)); if (!q) return;
-  if (!me) { alert("Щоб відповісти одним дотиком, увійдіть (блок угорі). Зараз відкриється сторінка пропозиції: залишіть там коментар, що починається з " + (b.dataset.v === "ok" ? "✅" : "❌") + "."); return window.open(q.url, "_blank", "noopener"); }
+  if (!me) return;
+  if (false) { alert("Щоб відповісти одним дотиком, увійдіть (блок угорі). Зараз відкриється сторінка пропозиції: залишіть там коментар, що починається з " + (b.dataset.v === "ok" ? "✅" : "❌") + "."); return window.open(q.url, "_blank", "noopener"); }
   let text = b.dataset.v === "ok" ? "✅ Усе працює, помилок немає" : "";
   if (b.dataset.v === "no") { const why = prompt("Чому мод не підходить?", ""); if (why === null) return; text = "❌ " + (why.trim() || "Не підходить"); }
   b.disabled = true;
@@ -159,15 +175,26 @@ document.addEventListener("click", async (e) => {
   } catch (err) { alert(err.message); b.disabled = false; }
 });
 document.getElementById("apply").addEventListener("click", (e) => {
-  e.currentTarget.href = `https://github.com/${CFG.OWNER}/${CFG.REPO}/issues/new?title=${encodeURIComponent("[Модератор] Заявка")}&body=${encodeURIComponent("Заявка на модератора.\nПро себе: " + $("about").value.trim().replace(/\n+/g, " ") + "\n")}`;
+  e.currentTarget.href = `https://github.com/${CFG.OWNER}/${CFG.REPO}/issues/new?title=${encodeURIComponent("[Модератор] Заявка")}&body=${encodeURIComponent("Заявка на адміна.\nПро себе: " + $("about").value.trim().replace(/\n+/g, " ") + "\n")}`;
 });
+async function togglePause() {
+  try {
+    const r = pauseIssue
+      ? await api(`/issues/${pauseIssue.number}`, { method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ state: "closed" }) })
+      : await api("/issues", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ title: "[Пауза] Прийом модів зупинено", body: "Зупинено адміном " + me + ". Щоб відновити, натисніть «Відновити прийом» в адмін-панелі." }) });
+    if (!r.ok) throw new Error("Помилка " + r.status);
+    await load();
+  } catch (e) { alert(e.message); }
+}
 async function load() {
   try {
-    try { const r = await fetch("moderators.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { const j = await r.json(); mods = { need: Math.max(1, Number(j.need) || 1), list: (j.moderators || []).map((x) => String(x).toLowerCase()) }; } } catch {}
+    try { const r = await fetch("moderators.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) { const j = await r.json(); mods = { open: j.open !== false, need: Math.max(1, Number(j.need) || 1), list: (j.moderators || []).map((x) => String(x).toLowerCase()) }; } } catch {}
     try { const r = await fetch("mods.json?t=" + Date.now(), { cache: "no-store" }); if (r.ok) catalog = (await r.json()).mods || []; } catch {}
     const r = await api("/issues?state=open&per_page=50");
     if (!r.ok) throw new Error("Не вдалося завантажити пропозиції (" + r.status + ")");
-    const qs = (await r.json()).filter((x) => !x.pull_request && /^\[Мод\]/i.test(x.title)).map(parse);
+    const all = await r.json();
+    pauseIssue = all.find((x) => !x.pull_request && /^\[Пауза\]/i.test(x.title) && x.user && mods.list.includes(x.user.login.toLowerCase())) || null;
+    const qs = all.filter((x) => !x.pull_request && /^\[Мод\]/i.test(x.title)).map(parse);
     const vs = await Promise.all(qs.map(votes));
     items = qs.map((q, i) => ({ ...q, v: vs[i] }));
     render();
