@@ -135,10 +135,10 @@
 <nav class="nav"><div class="wrap">
   <a class="brand" href="#top"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22V9"/><path d="M12 9c-3 0-5-2-5-5 3 0 5 2 5 5z"/><path d="M12 9c3 0 5-2 5-5-3 0-5 2-5 5z"/><path d="M12 15c-3 0-5-2-5-5 3 0 5 2 5 5z"/><path d="M12 15c3 0 5-2 5-5-3 0-5 2-5 5z"/></svg></span>FS23 <em>ModHub</em></a>
   <div class="links">
-    <a class="on" href="#top">Головна</a><a href="#all">Моди</a><button type="button" data-open="about">Про сайт</button><button type="button" data-open="help">Допомога</button><button type="button" class="mineBtn">Мої моди</button><a class="mod-link" href="review.html" hidden>Адмінам</a>
+    <a class="on" href="#top">Головна</a><a href="#all">Моди</a><button type="button" data-open="about">Про сайт</button><button type="button" data-open="help">Допомога</button><button type="button" class="mineBtn">Мої моди</button><button type="button" class="regBtn">Вхід</button><a class="mod-link" href="review.html" hidden>Адмінам</a>
   </div>
   <button class="burger" id="burger" type="button" aria-label="Меню"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <div class="menu" id="menu"><a href="#top">Головна</a><a href="#all">Моди</a><button type="button" data-open="about">Про сайт</button><button type="button" data-open="help">Допомога</button><button type="button" class="mineBtn">Мої моди</button><a class="mod-link" href="review.html" hidden>Адмінам</a></div>
+  <div class="menu" id="menu"><a href="#top">Головна</a><a href="#all">Моди</a><button type="button" data-open="about">Про сайт</button><button type="button" data-open="help">Допомога</button><button type="button" class="mineBtn">Мої моди</button><button type="button" class="regBtn">Вхід</button><a class="mod-link" href="review.html" hidden>Адмінам</a></div>
   <div class="nsearch"><input id="q" type="search" placeholder="Пошук модів…" autocomplete="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></div>
 </div></nav>
 
@@ -166,6 +166,23 @@
 </dialog>
 
 <dialog id="info"><div class="db" id="infoBody"></div></dialog>
+
+<dialog id="reg">
+  <div class="db">
+    <h2>Реєстрація / вхід</h2>
+    <div class="m">Щоб пропонувати моди й бачити їхній стан, потрібен безкоштовний акаунт GitHub. Окремого пароля на цьому сайті немає.</div>
+    <div id="regIn">
+      <h3 style="margin:14px 0 6px">У мене немає акаунта</h3>
+      <ol class="steps"><li>Натисніть кнопку нижче й створіть акаунт на GitHub (пошта, пароль, логін).</li><li>Підтвердіть пошту листом від GitHub.</li><li>Поверніться сюди й введіть свій логін нижче.</li></ol>
+      <a class="btn" href="https://github.com/signup" target="_blank" rel="noopener" style="display:block;text-align:center">Створити акаунт на GitHub</a>
+      <h3 style="margin:16px 0 6px">У мене вже є акаунт</h3>
+      <div class="row" style="margin:8px 0"><input id="rLogin" placeholder="ваш логін GitHub" autocomplete="off" style="flex:1;background:var(--bg2);color:var(--text);border:1px solid var(--line2);border-radius:12px;padding:11px 12px;font:inherit"><button class="btn" type="button" id="rGo">Увійти</button></div>
+      <div class="m" id="rErr" style="color:#ff8a80"></div>
+    </div>
+    <div id="regOut" style="display:none"><p>Ви увійшли як <b id="rWho"></b>.</p><button class="btn" type="button" id="rSug">＋ Запропонувати мод</button> <button class="btn ghost" type="button" id="rOut">Вийти</button></div>
+    <div class="row"><button class="btn ghost" type="button" id="rClose">Закрити</button></div>
+  </div>
+</dialog>
 
 <dialog id="mine">
   <div class="db">
@@ -323,7 +340,7 @@ fetch("mods.json?t=" + Date.now(), { cache: "no-store" })
 const CFG = window.FS_CONFIG;
 $("sCat").innerHTML = '<option value="">— не знаю —</option>' + FS.CATEGORIES.map((c) => `<option value="${c.name}">${c.title}</option>`).join("");
 let paused = false;
-const openSug = () => { $("sugPaused").style.display = paused ? "" : "none"; [...$("sugForm").elements].forEach((el) => { if (el.id !== "sClose") el.disabled = paused; }); $("sug").showModal(); };
+const openSug = () => { if (window.needReg && window.needReg()) return; $("sugPaused").style.display = paused ? "" : "none"; [...$("sugForm").elements].forEach((el) => { if (el.id !== "sClose") el.disabled = paused; }); $("sug").showModal(); };
 $("sugBtn").addEventListener("click", openSug);
 $("sugBtn2").addEventListener("click", openSug);
 (async () => {
@@ -349,6 +366,32 @@ $("sugForm").addEventListener("submit", (e) => {
 });
 
 
+
+// реєстрація: акаунт GitHub (безкоштовний) + логін, який сайт запам'ятовує в браузері
+(() => {
+  const get = () => { try { return localStorage.getItem("myLogin") || ""; } catch { return ""; } };
+  const put = (v) => { try { v ? localStorage.setItem("myLogin", v) : localStorage.removeItem("myLogin"); } catch {} };
+  const paint = () => {
+    const u = get();
+    $("regIn").style.display = u ? "none" : ""; $("regOut").style.display = u ? "" : "none"; $("rWho").textContent = u;
+    document.querySelectorAll(".regBtn").forEach((b) => { b.textContent = u ? "👤 " + u : "Вхід"; });
+  };
+  window.needReg = () => { if (get()) return false; paint(); $("reg").showModal(); return true; };
+  document.addEventListener("click", (e) => { if (e.target.closest(".regBtn")) { $("menu").classList.remove("on"); paint(); $("reg").showModal(); } });
+  $("rGo").addEventListener("click", async () => {
+    const l = $("rLogin").value.trim().replace(/^@/, ""); $("rErr").textContent = ""; if (!l) return;
+    try {
+      const r = await fetch("https://api.github.com/users/" + encodeURIComponent(l));
+      if (r.status === 404) return ($("rErr").textContent = "Такого логіна на GitHub немає. Перевірте написання.");
+      if (!r.ok) throw 0; put((await r.json()).login); paint();
+    } catch { $("rErr").textContent = "Не вдалося перевірити. Спробуйте ще раз."; }
+  });
+  $("rOut").addEventListener("click", () => { put(""); paint(); });
+  $("rSug").addEventListener("click", () => { $("reg").close(); openSug(); });
+  $("rClose").addEventListener("click", () => $("reg").close());
+  $("reg").addEventListener("click", (e) => { if (e.target === $("reg")) $("reg").close(); });
+  paint();
+})();
 // «Мої моди»: пропозиції конкретної людини за її логіном GitHub (на GitHub вони й так публічні)
 (() => {
   const API = `${CFG.API_BASE}/repos/${CFG.OWNER}/${CFG.REPO}`;
