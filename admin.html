@@ -663,8 +663,16 @@ $("f").addEventListener("submit", async (e) => {
     const okUrl = (u) => /^https:\/\/\S+$/i.test(u);
     const linkImg = $("imageLink").value.trim(), linkShots = $("shotLinks").value.split(/\s+/).map((x) => x.trim()).filter(Boolean).slice(0, 10);
     if ((linkImg && !okUrl(linkImg)) || linkShots.some((u) => !okUrl(u))) throw new Error("Посилання на картинки мають починатися з https://");
-    const imgPath = image ? await saveImg(image) : (linkImg || null);
-    const shotPaths = []; if (shots.length) { for (const s of shots) shotPaths.push(await saveImg(s)); } else shotPaths.push(...linkShots);
+    const grab = async (u) => {
+      const tryUrls = [u, "https://images.weserv.nl/?output=jpg&w=1600&url=" + encodeURIComponent(u.replace(/^https?:\/\//i, ""))];
+      for (const t of tryUrls) {
+        try { const ac = new AbortController(), tm = setTimeout(() => ac.abort(), 15000); const r = await fetch(t, { signal: ac.signal }); clearTimeout(tm); if (!r.ok) continue; const bl = await r.blob(); if (/^image\//.test(bl.type) && bl.size > 2000) return new File([bl], "ext.jpg", { type: bl.type }); } catch {}
+      }
+      return null;
+    };
+    const localize = async (u) => { const f = await grab(u); if (!f) { logLine("Не вдалося скопіювати картинку, залишаю посилання: " + u); return u; } return saveImg(f); };
+    const imgPath = image ? await saveImg(image) : (linkImg ? await localize(linkImg) : null);
+    const shotPaths = []; if (shots.length) { for (const s of shots) shotPaths.push(await saveImg(s)); } else for (const u of linkShots) shotPaths.push(await localize(u));
 
     const mod = {
       title, author: $("author").value.trim(), version: $("version").value.trim() || "1.0.0.0", category: $("category").value,
@@ -688,13 +696,13 @@ $("f").addEventListener("submit", async (e) => {
 
 
 // ---------- картинки зі сторінки іншого сайту ----------
-const PROXIES = [(u) => "https://corsproxy.io/?url=" + encodeURIComponent(u), (u) => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u), (u) => "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u)];
+const PROXIES = [(u) => "https://corsproxy.io/?url=" + encodeURIComponent(u), (u) => ({ url: "https://r.jina.ai/" + u, headers: { "X-Return-Format": "html" } }), (u) => "https://corsproxy.org/?" + encodeURIComponent(u), (u) => "https://cors.eu.org/" + u, (u) => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u), (u) => "https://api.codetabs.com/v1/proxy?quest=" + encodeURIComponent(u)];
 async function fetchPage(url) {
   // усі проксі пробуємо одночасно, бере найшвидшу нормальну відповідь; кожному дано 12 с
   const tries = PROXIES.map(async (mk) => {
     const ac = new AbortController(), t = setTimeout(() => ac.abort(), 12000);
     try {
-      const r = await fetch(mk(url), { signal: ac.signal });
+      const m = mk(url), r = await fetch(m.url || m, { signal: ac.signal, headers: m.headers });
       if (!r.ok) throw new Error("HTTP " + r.status);
       const txt = await r.text();
       if (!txt || txt.length < 500) throw new Error("порожня відповідь");
@@ -941,7 +949,7 @@ async function enter() {
 $("enter").addEventListener("click", enter);
 $("tok").addEventListener("keydown", (e) => { if (e.key === "Enter") enter(); });
 $("logout").addEventListener("click", () => { store.del("fs23_gh_token"); location.reload(); });
-$("autoInfo").textContent = "Версія адмінки: v17 (автокатегорія, пауза). Виберіть ZIP мода: з нього підставляться дані й категорія.";
+$("autoInfo").textContent = "Версія адмінки: v18 (картинки за посиланням). Виберіть ZIP мода: з нього підставляться дані й категорія.";
 $("category").innerHTML = '<option value="">— оберіть категорію —</option>' + FS.CATEGORIES.map((c) => `<option value="${c.name}">${esc(c.title)} (${c.name})</option>`).join("");
 if (store.get("fs23_gh_token")) enter();
 </script>
