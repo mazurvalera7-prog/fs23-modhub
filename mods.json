@@ -2207,6 +2207,29 @@
       ],
       "createdAt": "2026-11-29T14:33:08.766Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "MAN 19.414/33.414/41.403 Pack",
+      "author": "Blacksheep Modding",
+      "version": "1.0.0.1",
+      "category": "trucks",
+      "description": "With the MAN Truck you can transport bales, bulk material, logs, and much more.\n\n-MAN 19.414 4x2\nPrice - 79.000 $\nPower: 414 HP\n\n-MAN 33.414 6x6\nPrice - 99.000 $\nPower: 414 HP\n\n-MAN 41.403 VF-Z 8x4 hookLift\nPrice - 150.000 $\nPower: 403 HP\n\n-Log platform\nPrice - 7.000 $\n\n-Trailer TR 414\nPrice - 7.500 $\n\n-Bale platform\nPrice - 6.000 $\n\n-Bale platform TR\nPrice - 6.000 $\n\n-Salt Box TR4000:\nPrice: - 8.000 $\nWorking speed: 20 kph\nWorking width: from 2 m to 10 m\nCapacity: 5000 l\n\n-Tipper platform\nPrice: - 7.500 $\nCapacity: 20000 l\n\n-HookLift tipper FLIEGL HKL22\nPrice: - 24.000 $\nCapacity: 22000 l\n\nChangeLog: 1.0.0.1\n-Added new model MAN 19.414 4x2\n-Added an option to choose the driving side.\n-Added roof configuration.\n-Fixed the issue where the MAN 33.414 truck would lift when overloaded.",
+      "filename": "FS22_MAN_37_403.zip",
+      "size": 26655257,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_MAN_37_403.zip",
+      "zipPath": null,
+      "image": "images/man-19-414-33-414-41-403-pack-09e5eb.jpg",
+      "screenshots": [
+        "https://cdn31.giants-software.com/modHub/storage/00276173/screenshot0.jpg",
+        "https://cdn31.giants-software.com/modHub/storage/00276173/screenshot1.jpg",
+        "https://cdn31.giants-software.com/modHub/storage/00276173/screenshot2.jpg",
+        "https://cdn31.giants-software.com/modHub/storage/00276173/screenshot3.jpg",
+        "https://cdn31.giants-software.com/modHub/storage/00276173/screenshot4.jpg",
+        "https://cdn31.giants-software.com/modHub/storage/00276173/screenshot5.jpg"
+      ],
+      "createdAt": "2026-11-29T17:54:24.757Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
