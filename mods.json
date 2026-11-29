@@ -2139,6 +2139,29 @@
       ],
       "createdAt": "2026-11-29T11:50:36.462Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "ZiL-45065",
+      "author": "SD Team, Vyciokazz, Toch, FS MODDING TEAM",
+      "version": "1.1.0.0",
+      "category": "trucks",
+      "description": "ZiL-45065/4331",
+      "filename": "FS22_ZIL_45065_FS_MODDING_TEAM.zip",
+      "size": 56762578,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_ZIL_45065_FS_MODDING_TEAM.zip",
+      "zipPath": null,
+      "image": "images/zil-45065-e38147.jpg",
+      "screenshots": [
+        "images/zil-45065-6f5c05.jpg",
+        "images/zil-45065-c86beb.jpg",
+        "images/zil-45065-101227.jpg",
+        "images/zil-45065-5b27af.jpg",
+        "images/zil-45065-57550a.jpg",
+        "images/zil-45065-f004a7.jpg"
+      ],
+      "createdAt": "2026-11-29T11:52:55.498Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
