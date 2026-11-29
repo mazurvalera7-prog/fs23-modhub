@@ -2072,6 +2072,27 @@
       ],
       "createdAt": "2026-11-26T17:06:50.059Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "MAZ 6501_agrotag",
+      "author": "Cheb_mods,ESound's (sounds),ASounds ,Sania1996",
+      "version": "1.1.0",
+      "category": "trucks",
+      "description": "MAZ-6501 is designed for the transportation of various cargoes. It is equipped with a 20m3, 25m3 body. YAMZ-651 and Weichai WP-12 engines are being installed",
+      "filename": "FS22_MAZ_6501_agrotag.zip",
+      "size": 85142109,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_MAZ_6501_agrotag.zip",
+      "zipPath": null,
+      "image": "images/maz-6501-agrotag-8e6a91.jpg",
+      "screenshots": [
+        "images/maz-6501-agrotag-29182b.jpg",
+        "images/maz-6501-agrotag-120356.jpg",
+        "images/maz-6501-agrotag-cccc7b.jpg",
+        "images/maz-6501-agrotag-e5fe8b.jpg"
+      ],
+      "createdAt": "2026-11-29T11:32:02.367Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
