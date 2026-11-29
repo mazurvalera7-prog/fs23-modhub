@@ -2162,6 +2162,29 @@
       ],
       "createdAt": "2026-11-29T11:52:55.498Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "KamAZ-6520",
+      "author": "BearFarm, R.Mihail, Bohdan, Eliaz, Lopol_mods",
+      "version": "VIP_1",
+      "category": "trucks",
+      "description": "Manufacturer: KamAZ\nModel: 65111N\nEngine: KamAZ-740.13-260 / KamAZ-740.13-280\nPower: 260 hp / 280 hp\nMax. speed: 85 mph\nCategory: Truck\n\nA large number of different truck settings.\nFrom choosing the color of individual parts,\nto choosing the configuration of the body and other details.",
+      "filename": "FS22_kamaz6520_vip3.zip",
+      "size": 87957118,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_kamaz6520_vip3.zip",
+      "zipPath": null,
+      "image": "images/kamaz-6520-0b04bb.jpg",
+      "screenshots": [
+        "images/kamaz-6520-3f2fff.jpg",
+        "images/kamaz-6520-d4c7fc.jpg",
+        "images/kamaz-6520-3aaebb.jpg",
+        "images/kamaz-6520-f29d4d.jpg",
+        "images/kamaz-6520-47663d.jpg",
+        "images/kamaz-6520-7d725c.jpg"
+      ],
+      "createdAt": "2026-11-29T12:12:12.692Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
