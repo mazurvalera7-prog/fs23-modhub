@@ -2116,6 +2116,29 @@
       ],
       "createdAt": "2026-11-29T11:48:46.461Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "KAZ 4540 \"Kolhida\"",
+      "author": "SD Team",
+      "version": "2.1.2.2",
+      "category": "trailers",
+      "description": "Kaz 4540",
+      "filename": "FS22_KAZ_4540.zip",
+      "size": 64047258,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_KAZ_4540.zip",
+      "zipPath": null,
+      "image": null,
+      "screenshots": [
+        "images/kaz-4540-kolhida-3dec68.jpg",
+        "images/kaz-4540-kolhida-6f86fe.jpg",
+        "images/kaz-4540-kolhida-6b68ae.jpg",
+        "images/kaz-4540-kolhida-123d37.jpg",
+        "images/kaz-4540-kolhida-787383.jpg",
+        "images/kaz-4540-kolhida-998475.jpg"
+      ],
+      "createdAt": "2026-11-29T11:50:36.462Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
