@@ -2271,6 +2271,27 @@
       ],
       "createdAt": "2026-11-29T17:57:23.212Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "Small Farm",
+      "author": "-[ABT]-FrankyY",
+      "version": "1.0.0.0",
+      "category": "maps",
+      "description": "Welcome to the Small Farm!\nThis is a small dice map that has a nice environment and is only worth playing on with a small vehicle!\n-Or for the map I can recommend the Lumberjack mode or modes that make it easy to cut the tree!\n-There are 29 lands!\n-No built-in water source found!\n-Seasonal growth is the fund!\n-A station for sale can be found on the map!\n-Basic animals!\n-Almost everything is for sale except the seller's place and the store!\n-Forest is not on the map, but can be built within the game!\nGood game!",
+      "filename": "FS23_Small_Farm_fields.zip",
+      "size": 306044759,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS23_Small_Farm_fields.zip",
+      "zipPath": null,
+      "image": null,
+      "screenshots": [
+        "images/small-farm-b6d504.jpg",
+        "images/small-farm-08b8fd.jpg",
+        "images/small-farm-103cbe.jpg",
+        "images/small-farm-7c6f76.jpg"
+      ],
+      "createdAt": "2026-11-30T16:48:31.343Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
