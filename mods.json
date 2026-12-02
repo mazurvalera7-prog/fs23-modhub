@@ -2271,6 +2271,29 @@
       ],
       "createdAt": "2026-11-29T17:57:23.212Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "No Mans Land",
+      "author": "Depends",
+      "version": "1.4.0.0",
+      "category": "maps",
+      "description": "Between the borders of France and Spain lies a vast emptiness known as No Man's Land where the land has lain untouched by the hands of man for years\n\nDo you have what it takes to transform this wilderness into just a basic farm or into a great thriving dairy, wool, or logging empire? It's all about survival of the fittest, build your livelihood with the help of placeable buildings, sell points, and décor.\n\nNo neighbours to stop your advancement or bog you down with contracts for field work, there is only one road in and one road out so no need for transporting of goods, it's all in your capable hands. Do you have what it takes to survive or will you give up and return to the city?\n\nThere are options to remove all trees and rocks from the map to help aid in your discovery of your inner farmer.\n\nI hope you enjoy this survival mode.\n\nChangelog v1.4.0.0:\n- Added the ability to sell DLC production produce\n- Added paintable US meadow\n- Added paintable Alpine meadow\n- Added paintable ground sticks\n- Added paintable stones\n- Added 5 paintable ground textures\n- Added a placeable sell point for root crops\n\n- Added Polish translation by Lisek\n\nNo new game save required.\n\nChangelog v1.3.0.0:\n- Added the following placeables\nGold Production\nLime Production\nMethane Production\nFlower Nursery Greenhouse\nMushroom Greenhouse\n\n- Added two trailers for transporting methane under miscellaneous category.\n- The placeable sawmill has been updated and can now produce up to 6 pallets of boards per day",
+      "filename": "FS22_noMansLand.zip",
+      "size": 159939577,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_noMansLand.zip",
+      "zipPath": null,
+      "image": null,
+      "screenshots": [
+        "images/no-mans-land-778575.jpg",
+        "images/no-mans-land-c9a25e.jpg",
+        "images/no-mans-land-3c48d2.jpg",
+        "images/no-mans-land-c26307.jpg",
+        "images/no-mans-land-f61d9d.jpg",
+        "images/no-mans-land-d40d83.jpg"
+      ],
+      "createdAt": "2026-12-02T16:19:30.215Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
