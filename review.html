@@ -116,7 +116,7 @@ function renderLogin() {
     const t = $("tk").value.trim(); if (!t) return; token = t;
     const r = await api("https://api.github.com/user");
     if (!r.ok) { token = ""; return alert("Токен не підійшов. Перевірте, що вставили його повністю."); }
-    me = (await r.json()).login; store.set(t); renderLogin(); render();
+    me = (await r.json()).login; store.set(t); try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch {} renderLogin(); render();
   };
 }
 function renderTabs() {
@@ -134,6 +134,7 @@ function render() {
       ? `⏸ Прийом модів зупинено. <button class="btn yes" id="pauseBtn" style="margin-top:8px">▶ Відновити прийом</button>`
       : `Прийом модів від людей відкрито. Якщо перевірок забагато, зупиніть його. <button class="btn no" id="pauseBtn" style="margin-top:8px">⏸ Зупинити прийом</button>`;
     const pb = $("pauseBtn"); if (pb) pb.onclick = togglePause;
+    $("pause").insertAdjacentHTML("beforeend", '<div style="margin-top:10px"><a class="btn sec" style="background:transparent;border:1px solid var(--line)" href="admin.html">Відкрити повну адмінку (додавати моди)</a><div class="m" style="margin-top:4px">Працює, якщо власник дав вам доступ до репозиторію.</div></div>');
   }
   $("gate").style.display = isMod ? "none" : "";
   if (!isMod) return;
