@@ -2294,6 +2294,28 @@
       ],
       "createdAt": "2026-12-02T16:19:30.215Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "Lizard SM SM 82",
+      "author": "Agro Tonho",
+      "version": "2.0.0.0",
+      "category": "plows",
+      "description": "Lizard SM 82 is a plow intended for large crops, due to the size of the implements your farm's work will be done faster\n- SM 82 working width: 26 meters\n- SM 82 power requirement: 370 HP\n- Price SM 72: 73000\n- Price SM 82: 87000\n- Working speed: 15 km/h\n- Optional rear hitch\n- Color options for chassis and wheels\n- Additional movement of the sides by the mouse",
+      "filename": "FS22_Lizard_SM82.zip",
+      "size": 3910274,
+      "sha256": "b22acbf4f72b61b4378a5066aaaf2818a1a738838fdbfaabacb7243c659ebf94",
+      "downloadUrl": "https://mazurvalera7-prog.github.io/fs23-modhub/mods/FS22_Lizard_SM82.zip",
+      "zipPath": "mods/FS22_Lizard_SM82.zip",
+      "image": "images/lizard-sm-sm-82-11b511.jpg",
+      "screenshots": [
+        "images/lizard-sm-sm-82-e762a1.jpg",
+        "images/lizard-sm-sm-82-1476af.jpg",
+        "images/lizard-sm-sm-82-35f284.jpg",
+        "images/lizard-sm-sm-82-3eb2ac.jpg",
+        "images/lizard-sm-sm-82-42d6f7.jpg"
+      ],
+      "createdAt": "2026-12-06T14:55:57.717Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
