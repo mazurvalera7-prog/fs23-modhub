@@ -68,6 +68,7 @@
       <input id="zipurl" type="url" placeholder="https://…/мод.zip">
       <label>Великий мод: оберіть файл, який ви завантажили в Releases</label>
       <select id="relPick"><option value="">— список ще не завантажено —</option></select>
+      <button type="button" id="relDel" style="background:#c0392b;color:#fff;margin:6px 0">🗑 Видалити вибраний файл з релізу</button>
       <div class="hint" id="relInfo">ZIP понад ~35 МБ GitHub не приймає з браузера. Завантажте його на github.com у Releases (там до 2 ГБ; для нових модів створюйте новий невеликий реліз, наприклад mods-2), потім оберіть тут. Найновіші файли зверху.: посилання й розмір підставляться самі.</div>
       <label>Пропозиція від людини для цього мода (звідти візьмуться фото)</label>
       <select id="reqPick"><option value="">— немає —</option></select>
@@ -502,7 +503,10 @@ const rand = () => Math.random().toString(16).slice(2, 8);
 const safeZipName = (n) => ((String(n).split(/[\\/]/).pop().replace(/\.zip$/i, "").replace(/[^A-Za-z0-9_.-]+/g, "_").replace(/^[_.]+|[_.]+$/g, "")) || "mod") + ".zip";
 
 // ---------- інтерфейс ----------
-const logLine = (t, cls) => { $("log").className = cls || ""; $("log").textContent = t; };
+const logLine = (t, cls) => {
+  if (/could not be read|NotReadableError|permission problems/i.test(String(t))) t = "Телефон не дає прочитати вибраний файл (його перемістили, видалили або він у хмарі). Виберіть ZIP і фото ще раз із пам'яті телефона (папка Завантаження) і одразу натисніть «Опублікувати».";
+  $("log").className = cls || ""; $("log").textContent = t;
+};
 
 function catOptions(cur) {
   const list = FS.CATEGORIES.slice();
@@ -593,6 +597,15 @@ $("relPick").addEventListener("change", () => {
   if (!nm || !reqList.length) return;
   const hit = reqList.find((q) => (q.link || "").toLowerCase().includes(nm) || (q.name || "").toLowerCase().replace(/[^a-z0-9]/g, "").length > 3 && nm.replace(/[^a-z0-9]/g, "").includes((q.name || "").toLowerCase().replace(/[^a-z0-9]/g, "")));
   if (hit && !$("reqPick").value) { $("reqPick").value = String(hit.n); $("reqPick").dispatchEvent(new Event("change")); }
+});
+$("relDel").addEventListener("click", async () => {
+  const a = relAssets[Number($("relPick").value)];
+  if (!a) return alert("Спершу оберіть файл у списку вище.");
+  if (!confirm(`Видалити з Releases файл «${a.name}» (${(a.size / 1048576).toFixed(1)} МБ)? Це не можна скасувати.`)) return;
+  const b = $("relDel"); b.disabled = true;
+  try { await ghOk(`${RP}/releases/assets/${a.id}`, { method: "DELETE" }); $("zipurl").value = ""; await loadRelAssets(); }
+  catch (err) { alert("Не вдалося видалити: " + err.message); }
+  b.disabled = false;
 });
 $("relPick").addEventListener("focus", () => { if (typeof token !== "undefined" && token) { loadRelAssets(); if (!reqList.length) loadReqs(); } });
 
@@ -949,8 +962,19 @@ async function enter() {
 $("enter").addEventListener("click", enter);
 $("tok").addEventListener("keydown", (e) => { if (e.key === "Enter") enter(); });
 $("logout").addEventListener("click", () => { store.del("fs23_gh_token"); location.reload(); });
-$("autoInfo").textContent = "Версія адмінки: v18 (картинки за посиланням). Виберіть ZIP мода: з нього підставляться дані й категорія.";
+$("autoInfo").textContent = "Версія адмінки: v20 (видалення з релізу). Виберіть ZIP мода: з нього підставляться дані й категорія.";
 $("category").innerHTML = '<option value="">— оберіть категорію —</option>' + FS.CATEGORIES.map((c) => `<option value="${c.name}">${esc(c.title)} (${c.name})</option>`).join("");
+// одразу копіюємо вибрані файли в пам'ять: пізніше телефон може втратити до них доступ
+document.addEventListener("change", async (e) => {
+  const el = e.target; if (!el || !el.matches || !el.matches("#zip,#image,#shots") || el._mem) return;
+  const files = [...(el.files || [])]; if (!files.length) return;
+  if (files.some((f) => f.size > 120 * 1048576)) return;
+  try {
+    const dt = new DataTransfer();
+    for (const f of files) dt.items.add(new File([await f.arrayBuffer()], f.name, { type: f.type, lastModified: f.lastModified }));
+    el._mem = true; el.files = dt.files; el._mem = false;
+  } catch { el.value = ""; alert("Не вдалося прочитати файл. Виберіть його ще раз із пам'яті телефона (папка Завантаження), а не з хмари чи месенджера."); }
+}, true);
 if (store.get("fs23_gh_token")) enter();
 </script>
 </body>
