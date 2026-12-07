@@ -2339,6 +2339,26 @@
       ],
       "createdAt": "2026-12-07T12:38:34.858Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "Flat map",
+      "author": "Mods BYSEBB, jareczek2011",
+      "version": "1.0.0.0",
+      "category": "maps",
+      "description": "This is a flat map for survival adventures.",
+      "filename": "FS22_Flat_map.zip",
+      "size": 13406069,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_Flat_map.zip",
+      "zipPath": null,
+      "image": "images/flat-map-ae9a92.jpg",
+      "screenshots": [
+        "images/flat-map-3d0c3f.jpg",
+        "images/flat-map-10f68c.jpg",
+        "images/flat-map-1b1667.jpg"
+      ],
+      "createdAt": "2026-12-07T12:49:41.633Z",
+      "addedBy": "natasasikan38-hash"
     }
   ]
 }
