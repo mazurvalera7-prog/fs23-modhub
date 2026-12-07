@@ -2379,6 +2379,28 @@
       ],
       "createdAt": "2026-12-07T13:18:07.974Z",
       "addedBy": "natasasikan38-hash"
+    },
+    {
+      "title": "GÖWEIL Pack",
+      "author": "GIANTS Software",
+      "version": "1.0.0.0",
+      "category": "balers",
+      "description": "GÖWEIL Pack",
+      "filename": "FS22_goeweilPack.zip",
+      "size": 74460229,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_goeweilPack.zip",
+      "zipPath": null,
+      "image": "images/g-weil-pack-ebeb1b.jpg",
+      "screenshots": [
+        "images/g-weil-pack-2e6a4f.jpg",
+        "images/g-weil-pack-064eae.jpg",
+        "images/g-weil-pack-2d4fe7.jpg",
+        "images/g-weil-pack-772a86.jpg",
+        "images/g-weil-pack-da8006.jpg"
+      ],
+      "createdAt": "2026-12-07T13:22:09.572Z",
+      "addedBy": "natasasikan38-hash"
     }
   ]
 }
