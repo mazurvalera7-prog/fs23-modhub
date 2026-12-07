@@ -2316,6 +2316,29 @@
       ],
       "createdAt": "2026-12-06T14:55:57.717Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "Sosnovka Placeables Pack",
+      "author": "Puma 145",
+      "version": "1.0.1.0",
+      "category": "placeables",
+      "description": "Use 11 models with Sosnovka in other maps, like:\n\n1. Farm House:\nPrice: 60000 $\nDaily upkeep: 60 $\n\n2. Farm Workshop:\nPrice: 110000 $\nDaily upkeep: 110 $\n\n3. Hangar:\nPrice: 150000 $\nDaily upkeep: 150 $\n\n4. Single Hangar:\nPrice: 50000 $\nDaily upkeep: 50 $\n\n5. Sosnovka Sign:\nPrice: 5000 $\nDaily upkeep: 5 $\n\n6. Straw Barn:\nPrice: 30000 $\nDaily upkeep: 30 $\n\n7. Grain Silo:\nPrice: 180000 $\nDaily upkeep: 180 $\n\n8. Additional Grain Silo:\nPrice: 50000 $\nDaily upkeep: 50 $\n\n9. Shed:\nPrice: 35000 $\nDaily upkeep: 35 $\n\n10. Weighing Station:\nPrice: 75000 $\nDaily upkeep: 75 $\n\nChangelog 1.0.1.0:\n- Added a Sosnovka's Bunker Silo\n\n11. Bunker Silo:\nPrice: 20000 $\nDaily upkeep: 20 $",
+      "filename": "FS22_Sosnovka_Placeables_Pack.zip",
+      "size": 20478618,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_Sosnovka_Placeables_Pack.zip",
+      "zipPath": null,
+      "image": null,
+      "screenshots": [
+        "images/sosnovka-placeables-pack-dcc525.jpg",
+        "images/sosnovka-placeables-pack-4e3d56.jpg",
+        "images/sosnovka-placeables-pack-a48281.jpg",
+        "images/sosnovka-placeables-pack-69919e.jpg",
+        "images/sosnovka-placeables-pack-33fdaf.jpg",
+        "images/sosnovka-placeables-pack-fb90e3.jpg"
+      ],
+      "createdAt": "2026-12-07T12:38:34.858Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
