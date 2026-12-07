@@ -2424,6 +2424,29 @@
       ],
       "createdAt": "2026-12-07T15:46:27.093Z",
       "addedBy": "natasasikan38-hash"
+    },
+    {
+      "title": "Refillable Tanks",
+      "author": "Puma 145",
+      "version": "1.1.0.0",
+      "category": "placeables",
+      "description": "1. Diesel Refill Tank\nPrice: 5000 $\nDaily upkeep: 25 $\n\n2. Fertilizer Refill Tank\nPrice: 5000 $\nDaily upkeep: 25 $\n\n3. Seed Refill Tank\nPrice: 5000 $\nDaily upkeep: 25 $\n\n4. Water Tower\nPrice: 5000 $\nDaily upkeep: 25 $\n\n5. Lime Refill Tank\nPrice: 5000 $\nDaily upkeep: 25 $\n\nChangelog 1.1.0.0:\n- Added new Water Tank\n- Added Liquid Fertilizer and Herbricide to Fertilizer Refill Tank",
+      "filename": "FS22_Refillable_Tanks.zip",
+      "size": 5939825,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_Refillable_Tanks.zip",
+      "zipPath": null,
+      "image": "images/refillable-tanks-c3f6b0.jpg",
+      "screenshots": [
+        "images/refillable-tanks-f35c0a.jpg",
+        "images/refillable-tanks-0e051b.jpg",
+        "images/refillable-tanks-ae4fb8.jpg",
+        "images/refillable-tanks-b74e64.jpg",
+        "images/refillable-tanks-a1b462.jpg",
+        "images/refillable-tanks-6ae41c.jpg"
+      ],
+      "createdAt": "2026-12-07T15:48:46.559Z",
+      "addedBy": "natasasikan38-hash"
     }
   ]
 }
