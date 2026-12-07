@@ -2359,6 +2359,26 @@
       ],
       "createdAt": "2026-12-07T12:49:41.633Z",
       "addedBy": "natasasikan38-hash"
+    },
+    {
+      "title": "Emergency Pack",
+      "author": "Creative Mesh",
+      "version": "1.1.0.0",
+      "category": "misc",
+      "description": "Emergency Pack for Farming Simulator 22 gives players the opportunity to take on the role of a firefighter and put out fires, rescue people from car accidents and perform other firefighting tasks. With a selection of original vehicles and equipment, players can respond quickly and effectively to emergencies and save lives. The fire missions, with realistic depictions of fire and smoke, as well as the danger of fire spread, provide an authentic mission experience. Whether playing alone or in multiplayer mode, the Emergency Pack for Farming Simulator 22 is an exciting and challenging mod that will not only appeal to firefighters fans.\n\nYou want to design your own missions, use your own rescue vehicles for the missions or support the project and stay up to date? Then join our Discord server.\n\nChangelog 1.1.0.0\n- Added burned car scenario\n- Added Turkish translation\n- Fixed reel carts are attachable while entered\n- Changed pager time settings calculation\n\nChangelog 1.0.1.0\n- Added Czech translations\n- Fixed pager settings bug on consoles\n\nChangelog 1.0.0.0\n- Added TLF3000\n- Added new missions (car crash, field fire, cat on tree)\n- Added game settings for pager\n- Added help page in game menu\n- Added engagement distance configurable per scenario\n- Added interaction restricting for placement tool\n- Fixed fire particle material\n- Fixed HLF20 licensePlate\n- Fixed HLF20 sunshade\n- Fixed binding agent canister mp rotation\n- Fixed cut loop when user the cutter tool in multiplayer\n- Fixed",
+      "filename": "FS22_emergencyPack.zip",
+      "size": 77596251,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_emergencyPack.zip",
+      "zipPath": null,
+      "image": "images/emergency-pack-a5f5ae.jpg",
+      "screenshots": [
+        "images/emergency-pack-02007e.jpg",
+        "images/emergency-pack-4657d6.jpg",
+        "images/emergency-pack-8f4054.jpg"
+      ],
+      "createdAt": "2026-12-07T13:18:07.974Z",
+      "addedBy": "natasasikan38-hash"
     }
   ]
 }
