@@ -2401,6 +2401,29 @@
       ],
       "createdAt": "2026-12-07T13:22:09.572Z",
       "addedBy": "natasasikan38-hash"
+    },
+    {
+      "title": "Sosnovka",
+      "author": "FS-15 Giants Software",
+      "version": "1.0.0.0",
+      "category": "maps",
+      "description": "Agriculture is one of the most important sectors of the economy in Eastern Europe.\nIts wide plains are ideal for planting large areas.\nAccept the challenge: expand the farm and upgrade the machines with the latest technology.\nThe residents of Sosnovka are counting on you. The farm near Sosnovka grew out of a former cooperative.\nTo this day, the villagers try to feed themselves by raising animals and tending the fields.\nIn addition, the vast surrounding forests are excellent for productive forestry.",
+      "filename": "FS22_Sosnovka.zip",
+      "size": 378263307,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_Sosnovka.zip",
+      "zipPath": null,
+      "image": "images/sosnovka-eea0fb.jpg",
+      "screenshots": [
+        "images/sosnovka-e63e49.jpg",
+        "images/sosnovka-3d7123.jpg",
+        "images/sosnovka-65efb2.jpg",
+        "images/sosnovka-b8cb09.jpg",
+        "images/sosnovka-b2c247.jpg",
+        "images/sosnovka-d4d1f9.jpg"
+      ],
+      "createdAt": "2026-12-07T15:46:27.093Z",
+      "addedBy": "natasasikan38-hash"
     }
   ]
 }
