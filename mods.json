@@ -2447,6 +2447,27 @@
       ],
       "createdAt": "2026-12-07T15:48:46.559Z",
       "addedBy": "natasasikan38-hash"
+    },
+    {
+      "title": "Polska Wies",
+      "author": "Ormowiec-rq500",
+      "version": "1.0.0.0",
+      "category": "maps",
+      "description": "This is the sample mod map.\n\nНебольшая польская карта времён начала FS22!\nКарта такая, какая есть, но для начала FS она была вполне средней. Так как я больше не играю в FS22, я выпускаю эту карту для вас!\nФерму вам придётся построить самостоятельно, так как здания со стартовой фермы не были выпущены!\nПриятной игры.",
+      "filename": "FS22_PolskaWies.zip",
+      "size": 123573656,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_PolskaWies.zip",
+      "zipPath": null,
+      "image": "images/polska-wies-4a4631.jpg",
+      "screenshots": [
+        "images/polska-wies-72bb36.jpg",
+        "images/polska-wies-818f54.jpg",
+        "images/polska-wies-fb5ddb.jpg",
+        "images/polska-wies-0dda27.jpg"
+      ],
+      "createdAt": "2026-12-09T12:29:40.493Z",
+      "addedBy": "natasasikan38-hash"
     }
   ]
 }
