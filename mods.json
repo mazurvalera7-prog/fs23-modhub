@@ -2514,6 +2514,26 @@
       ],
       "createdAt": "2026-12-12T17:37:22.809Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "LED'li tc5000/tc5",
+      "author": "traktör_turbo/Arek",
+      "version": "traktör_turbo",
+      "category": "harvesters",
+      "description": "",
+      "filename": "FS23_TC5_LED_EDITION_TC5SERIES_SAGLAM_BUYUK_MAVI_YAZI_SILINDI.zip",
+      "size": 68007615,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS23_TC5_LED_EDITION_TC5SERIES_SAGLAM_BUYUK_MAVI_YAZI_SILINDI.zip",
+      "zipPath": null,
+      "image": "images/led-li-tc5000-tc5-7da866.jpg",
+      "screenshots": [
+        "images/led-li-tc5000-tc5-ae8adf.jpg",
+        "images/led-li-tc5000-tc5-23def8.jpg",
+        "images/led-li-tc5000-tc5-032b46.jpg"
+      ],
+      "createdAt": "2026-12-12T18:30:07.104Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
