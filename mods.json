@@ -2575,6 +2575,29 @@
       ],
       "createdAt": "2026-12-12T18:33:33.753Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "Zetor 10540 neyo237",
+      "author": "neyo237",
+      "version": "1.0.0.0",
+      "category": "tractorsS",
+      "description": "",
+      "filename": "FS22_Zetor10540.zip",
+      "size": 44508148,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_Zetor10540.zip",
+      "zipPath": null,
+      "image": "images/zetor-10540-neyo237-81b4fd.jpg",
+      "screenshots": [
+        "images/zetor-10540-neyo237-a98479.jpg",
+        "images/zetor-10540-neyo237-0094d7.jpg",
+        "images/zetor-10540-neyo237-93a194.jpg",
+        "images/zetor-10540-neyo237-9d9688.jpg",
+        "images/zetor-10540-neyo237-b764da.jpg",
+        "images/zetor-10540-neyo237-6e73da.jpg"
+      ],
+      "createdAt": "2026-12-12T18:35:32.335Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
