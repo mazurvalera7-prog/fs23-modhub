@@ -2619,6 +2619,29 @@
       ],
       "createdAt": "2026-12-12T18:41:14.440Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "MTZ 82.1 \"Lapot\"",
+      "author": "RusAgroTeh;FS22 Gomior, доработки VFStudio",
+      "version": "1.0.0.0",
+      "category": "frontLoaders",
+      "description": "Manufacturer: MTZ\nModel: 82.1\nStandard engine: D-243\nPrice: 12000 €\nMax. power: 81 hp\nMax. speed: 34 kph\n\nAdditional option:\n- Color variant: blue, red\n- Color variant (rim): white, gray, black\n- Frontlader (PFN 0.9)\n- Additional wheel weight\n- Beacon light\n- GPS navigator\n- Support \"guidanceSteering\" script\n\nFrontloader PFN 0.9:\nCombination: MTZ 82.1\nPrice: 2500 €\n\nFrontloader Shovel 0.8:\nCombination: PFN 0.9\nPrice: 550 €\nWorking width: 2.1 m\nCapacity: 800 l\n\nFrontloader Shovel:\nCombination: PFN 0.9\nPrice: 1000 €\nWorking width: 2.0 m\nCapacity: 1000 l\n\nManure Grab Fork:\nCombination: PFN 0.9\nPrice: 670 €\nWorking width: 1.23 m\nCapacity: 1000 l\n\nBale fork:\nCombination: PFN 0.9\nPrice: 360 €\n\nPallet fork:\nCombination: PFN 0.9\nPrice: 300 €\n\nAdditional option:\n- Color variant: red, blue, yellow",
+      "filename": "FS22_MTZ_lapot_VFS.zip",
+      "size": 42454667,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_MTZ_lapot_VFS.zip",
+      "zipPath": null,
+      "image": "images/mtz-82-1-lapot-3881e7.jpg",
+      "screenshots": [
+        "images/mtz-82-1-lapot-a2741b.jpg",
+        "images/mtz-82-1-lapot-7c9af7.jpg",
+        "images/mtz-82-1-lapot-131ac8.jpg",
+        "images/mtz-82-1-lapot-4d2b90.jpg",
+        "images/mtz-82-1-lapot-8ee6da.jpg",
+        "images/mtz-82-1-lapot-4d331b.jpg"
+      ],
+      "createdAt": "2026-12-12T18:43:04.093Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
