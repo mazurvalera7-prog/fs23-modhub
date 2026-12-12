@@ -2725,6 +2725,26 @@
       ],
       "createdAt": "2026-12-12T18:50:45.445Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "Erkunt",
+      "author": "Xande",
+      "version": "1.0.0.0",
+      "category": "tractorsS",
+      "description": "Erkunt Servet 80\n\nBase Price 4x4(80hp) - 47.000$",
+      "filename": "FS22_ErkuntN.zip",
+      "size": 24816814,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_ErkuntN.zip",
+      "zipPath": null,
+      "image": "images/erkunt-0726d2.jpg",
+      "screenshots": [
+        "images/erkunt-80f387.jpg",
+        "images/erkunt-67f5d6.jpg",
+        "images/erkunt-ae7437.jpg"
+      ],
+      "createdAt": "2026-12-12T19:40:30.907Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
