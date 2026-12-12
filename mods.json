@@ -2468,6 +2468,32 @@
       ],
       "createdAt": "2026-12-09T12:29:40.493Z",
       "addedBy": "natasasikan38-hash"
+    },
+    {
+      "title": "Brabus B63S-700 6x6",
+      "author": "MyGameSteam",
+      "version": "1.1.0.0",
+      "category": "cars",
+      "description": "Brabus B63S-700 6x6\n\nChangelog 1.1.0.0\n➣ After several requests: Crawlers Added\n\nChangelog 1.0.0.0\n\n➣ Price: 813,000 $\n➣ Top Speed: 225 KMH\n➣ Power: 700 HP\n➣ Body Color Configuration\n➣ Interior Color Configuration\n➣ rim Color Configuration\n➣ Carbon Type Configuration",
+      "filename": "FS22_Brabus_B63_700_6x6.zip",
+      "size": 32876029,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_Brabus_B63_700_6x6.zip",
+      "zipPath": null,
+      "image": "images/brabus-b63s-700-6x6-8c4eda.jpg",
+      "screenshots": [
+        "images/brabus-b63s-700-6x6-003540.jpg",
+        "images/brabus-b63s-700-6x6-6c8a93.jpg",
+        "images/brabus-b63s-700-6x6-821701.jpg",
+        "images/brabus-b63s-700-6x6-5be08a.jpg",
+        "images/brabus-b63s-700-6x6-dc0843.jpg",
+        "images/brabus-b63s-700-6x6-e9b805.jpg",
+        "images/brabus-b63s-700-6x6-2b5cee.jpg",
+        "images/brabus-b63s-700-6x6-285f6d.jpg",
+        "images/brabus-b63s-700-6x6-fe3372.jpg"
+      ],
+      "createdAt": "2026-12-12T14:43:27.399Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
