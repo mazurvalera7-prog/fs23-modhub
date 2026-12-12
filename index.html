@@ -177,7 +177,7 @@
       <ol class="steps"><li>Натисніть кнопку нижче й створіть акаунт на GitHub (пошта, пароль, логін).</li><li>Підтвердіть пошту листом від GitHub.</li><li>Поверніться сюди й введіть свій логін нижче.</li></ol>
       <a class="btn" href="https://github.com/signup" target="_blank" rel="noopener" style="display:block;text-align:center">Створити акаунт на GitHub</a>
       <h3 style="margin:16px 0 6px">У мене вже є акаунт</h3>
-      <div class="row" style="margin:8px 0"><input id="rLogin" placeholder="ваш логін GitHub" autocomplete="off" style="flex:1;background:var(--bg2);color:var(--text);border:1px solid var(--line2);border-radius:12px;padding:11px 12px;font:inherit"><button class="btn" type="button" id="rGo">Увійти</button></div>
+      <div class="row" style="margin:8px 0"><input id="rLogin" placeholder="логін GitHub (не пошта)" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="flex:1;background:var(--bg2);color:var(--text);border:1px solid var(--line2);border-radius:12px;padding:11px 12px;font:inherit"><button class="btn" type="button" id="rGo">Увійти</button></div>
       <div class="m" id="rErr" style="color:#ff8a80"></div>
     </div>
     <div id="regOut" style="display:none"><p>Ви увійшли як <b id="rWho"></b>.</p><button class="btn" type="button" id="rSug">＋ Запропонувати мод</button> <button class="btn ghost" type="button" id="rOut">Вийти</button></div>
@@ -189,7 +189,7 @@
   <div class="db">
     <h2>Мої моди на перевірці</h2>
     <div class="m">Вкажіть свій логін GitHub (той, з якого надсилали мод), і побачите лише свої пропозиції та їхній стан.</div>
-    <div class="row" style="margin:8px 0"><input id="mLogin" placeholder="ваш логін GitHub" autocomplete="off" style="flex:1;background:var(--bg2);color:var(--text);border:1px solid var(--line2);border-radius:12px;padding:11px 12px;font:inherit"><button class="btn" type="button" id="mGo">Показати</button></div>
+    <div class="row" style="margin:8px 0"><input id="mLogin" placeholder="логін GitHub (не пошта)" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" style="flex:1;background:var(--bg2);color:var(--text);border:1px solid var(--line2);border-radius:12px;padding:11px 12px;font:inherit"><button class="btn" type="button" id="mGo">Показати</button></div>
     <div id="mList"></div>
     <div class="row"><button class="btn ghost" type="button" id="mClose">Закрити</button></div>
   </div>
@@ -380,12 +380,18 @@ $("sugForm").addEventListener("submit", (e) => {
   window.needReg = () => { if (get()) return false; paint(); $("reg").showModal(); return true; };
   document.addEventListener("click", (e) => { if (e.target.closest(".regBtn")) { $("menu").classList.remove("on"); paint(); $("reg").showModal(); } });
   $("rGo").addEventListener("click", async () => {
-    const l = $("rLogin").value.trim().replace(/^@/, ""); $("rErr").textContent = ""; if (!l) return;
+    const l = $("rLogin").value.trim().replace(/^@/, "").replace(/^https?:\/\/github\.com\//i, "").replace(/\/.*$/, ""); $("rErr").textContent = ""; if (!l) return;
+    if (l.includes("@")) return ($("rErr").textContent = "Потрібен логін GitHub, а не пошта. Логін — це ім'я вашого профілю (наприклад mazurvalera7-prog). Його видно на github.com у профілі.");
+    if (!/^[a-z\d](?:[a-z\d]|-(?=[a-z\d])){0,38}$/i.test(l)) return ($("rErr").textContent = "Логін має містити лише латинські літери, цифри та дефіс (до 39 символів).");
     try {
       const r = await fetch("https://api.github.com/users/" + encodeURIComponent(l));
       if (r.status === 404) return ($("rErr").textContent = "Такого логіна на GitHub немає. Перевірте написання.");
-      if (!r.ok) throw 0; put((await r.json()).login); paint();
-    } catch { $("rErr").textContent = "Не вдалося перевірити. Спробуйте ще раз."; }
+      if (r.ok) { put((await r.json()).login); paint(); return; }
+      throw 0;
+    } catch {
+      // GitHub не відповів (ліміт запитів, мережа): логін правильного вигляду пропускаємо без перевірки
+      put(l); paint();
+    }
   });
   $("rOut").addEventListener("click", () => { put(""); paint(); });
   $("rSug").addEventListener("click", () => { $("reg").close(); openSug(); });
