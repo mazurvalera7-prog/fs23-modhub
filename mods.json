@@ -2642,6 +2642,24 @@
       ],
       "createdAt": "2026-12-12T18:43:04.093Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "Ursus C350-C360 Pack",
+      "author": "Driver300 Gracjan26 wisniagames239 RsK Erdian Miziuu",
+      "version": "2.1.2.0",
+      "category": "frontLoaders",
+      "description": "Ursus C-Series:\n-Price: 18,000\n-Power: 45-62 [Hp].\n-Version: c355,c355M,c360,c360 3p\n-Category: small tractors\n-Transmission: manual\n-Interactive Control (hood,engine start,raise and lower machines,left and right doors,roof,rear window,disappearing doors on each cab)\n-Real sounds\n-Dashboard: luminous\n-Moving parts\n-Clean log\n\nConfigurations:\n-Engine configuration\n-Wheel brand: 10 wheel options including 4x4\n-Wheel settings: 5 options including fenders under 4x4\n-Exhaust: 6 options\n-Cab: 24 options\n-Lamps: 14 options\n-Front fenders: 4 options\n-Grill: 12 options\n-Front axle: 2 options\n-Rear wheel weights: 7 options\n-Tailgate: 11 options\n-Loader console: 9 options\n-Front wheel loader: 2 options\n-Accessories: 9 options\n-Barbecue grill: 2 options\n-Motor belt cover: 2 options\n-Wheelbar configuration: 8 options\n-seat configuration: 3 options\n-Cabinet: 4 options\n-Front weights: 7 options\n-Cable on lights: 6 options, each for a different type of lamp\n-Tab on grill top: 3 options\n-Rear and front registration\n-Color: sheet metal,body,cabint,rims,grill,roof,weight,At cabint Naglak rear fender replacement,front weight\n\nFront loaders:\n-cord blade\n-cable under hydrulic\n-bale forks\n-manure forks\n-Tur T-261\n-Tur Ursus\n-Pallet forks\n-manure forks",
+      "filename": "FS22_UrsusC350_C360.zip",
+      "size": 76652109,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_UrsusC350_C360.zip",
+      "zipPath": null,
+      "image": "images/ursus-c350-c360-pack-639a22.jpg",
+      "screenshots": [
+        "images/ursus-c350-c360-pack-3245ce.jpg"
+      ],
+      "createdAt": "2026-12-12T18:46:28.090Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
