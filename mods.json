@@ -2681,6 +2681,29 @@
       ],
       "createdAt": "2026-12-12T18:47:35.384Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "Claas Xerion 2500/3000 Series",
+      "author": "Bartek_kosmos",
+      "version": "1.1.0.0",
+      "category": "tractorsL",
+      "description": "Claas Xerion 2500/3000 (1997/1999)\n\nThe Claas Xerion 2500 was presented in 1997 as a new concept - tractor as a system vehicle.\nIt was distinguished by the ability to set the cabin in three positions: central, rear and rear-right. The Xerion's power source is a 6-cylinder diesel\nturbocharged, liquid-cooled engine with a capacity of 8.7 liters and the drive is transmitted by a stepless hydromechanical gearbox designed by Claas engineers - HM8.\nIn 1999, the tractor underwent a facelift. In addition to the visual changes, the engine power was increased by 15 HP. The series was produced until 2004.\n\nPrice: €85,200\nPower: 250 - 315 HP\nMaximum speed: 40 km/h\n\nConfigurations:\nYear of production (1997/1999)\nTires\nSignage\nFire extinguisher in the cabin\nRim color\nHubs Color\nColor of the cabin hydraulics sleeve\n\nEngine Configurations:\n2500 (1997) - 250 HP\n3000 (1997) - 300 HP\n2500 (1999) - 265 HP\n3000 (1999) - 315 HP\n\nAnimations:\nCabin doors and windows\nSun blind\nSwitches and controls\nCab interior lighting\n\nUsing Dashboard Live and Vehicle Control Addon, the XIMO panel in the cabin shows the status of differentials, handbrake, and driving control mode.\n\nAnimations with FS22_interactiveControl\n\nPrepared for:\nInteractive Control (FS22_interactiveControl)\nDashboard Live (FS22_DashboardLive)\nVehicle Control Addon (FS22_VehicleControlAddon)\n\n1.1.0.0\n- Rear K80 attacher bug fixed;\n- Rear attacher arms are a bit longer now, so some machines don't clip wheels;\n- Mouse Control added;\n- Cabin gla",
+      "filename": "FS22_ClaasXerion2500.zip",
+      "size": 19434118,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_ClaasXerion2500.zip",
+      "zipPath": null,
+      "image": "images/claas-xerion-2500-3000-series-d17379.jpg",
+      "screenshots": [
+        "images/claas-xerion-2500-3000-series-8efa92.jpg",
+        "images/claas-xerion-2500-3000-series-af4a28.jpg",
+        "images/claas-xerion-2500-3000-series-92683b.jpg",
+        "images/claas-xerion-2500-3000-series-9465e9.jpg",
+        "images/claas-xerion-2500-3000-series-69019b.jpg",
+        "images/claas-xerion-2500-3000-series-4574ba.jpg"
+      ],
+      "createdAt": "2026-12-12T18:49:14.292Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
