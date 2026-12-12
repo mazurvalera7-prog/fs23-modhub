@@ -2534,6 +2534,27 @@
       ],
       "createdAt": "2026-12-12T18:30:07.104Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "FarmCon24 - Fendt Pack",
+      "author": "GIANTS Software",
+      "version": "1.0.0.0",
+      "category": "sprayers",
+      "description": "Contents:\nTractors:\nFendt 380 GTA Turbo:\nPower: 95hp\nWeight: 9,920lbs\nPrice: $42,500\n\nFendt Xylon 524:\nPower: 147hp\nWeight: 13,000lbs\nPrice: $57,500\n\nFrontloaders:\nFendt GTA Frontloader:\nWeight: 1065lbs\nPrice: $5,900\n\nFendt Xylon Frontloader:\nWeight: 1310lbs\nPrice: $5,700\n\nSprayers:\nRau Spridoport:\nCapacity: 200L\nWeight: 1655lbs\nPrice: $4,000\n\nRau Fronttank GTA:\nCapacity: 1450L\nWeight: 795lbs\nPrice: $2,000\n\nRau Fronttank Xylon:\nCapacity: 1450L\nWeight: 825lbs\nPrice: $2,500",
+      "filename": "FS22_fendtFarmConPack.zip",
+      "size": 32334009,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_fendtFarmConPack.zip",
+      "zipPath": null,
+      "image": null,
+      "screenshots": [
+        "images/farmcon24-fendt-pack-a6525f.jpg",
+        "images/farmcon24-fendt-pack-c02b15.jpg",
+        "images/farmcon24-fendt-pack-db7af0.jpg",
+        "images/farmcon24-fendt-pack-68f971.jpg"
+      ],
+      "createdAt": "2026-12-12T18:31:40.195Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
