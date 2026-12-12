@@ -2494,6 +2494,26 @@
       ],
       "createdAt": "2026-12-12T14:43:27.399Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "Мод Велес Агро ПОН 7-40 версия  1.1.0.0 для Farming Simulator 2022",
+      "author": "Farming22-25",
+      "version": "1.1.0.0",
+      "category": "plows",
+      "description": "Rotating plow\n-Model: PON-7-40 plow\nPrice: 29600 €\nMax. working speed: 12 kph\nRequired power: 240 hp\nWorking width: 3.5 m\nConfiguration: color",
+      "filename": "FS22_VELES_AGRO_PON_7_40.zip",
+      "size": 8350131,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_VELES_AGRO_PON_7_40.zip",
+      "zipPath": null,
+      "image": "images/7-40-1-1-0-0-farming-simulator-18a6d4.jpg",
+      "screenshots": [
+        "images/7-40-1-1-0-0-farming-simulator-315d87.jpg",
+        "images/7-40-1-1-0-0-farming-simulator-52b99a.jpg",
+        "images/7-40-1-1-0-0-farming-simulator-6b53cf.jpg"
+      ],
+      "createdAt": "2026-12-12T17:37:22.809Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
