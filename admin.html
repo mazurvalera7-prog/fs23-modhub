@@ -932,8 +932,9 @@ $("reqs").addEventListener("click", async (e) => {
     await applyReq(q, true);
     window.scrollTo({ top: $("f").offsetTop - 10, behavior: "smooth" });
   } else if (e.target.closest("button.rej")) {
-    if (!confirm(`Відхилити «${q.name}»?`)) return;
-    const ok = await closeReq(q.n, "Дякуємо за пропозицію. Цей мод поки що не буде додано.");
+    const why = prompt(`Чому відхиляєте «${q.name}»? Цей текст побачить автор у «Мої моди».\nПорожнє поле = стандартна відповідь. «Скасувати» = не відхиляти.`, "Мод потрібно переконвертувати новим конвертером і подати ще раз.");
+    if (why === null) return;
+    const ok = await closeReq(q.n, "❌ " + (why.trim() || "Цей мод поки що не буде додано."));
     if (!ok) alert("Не вдалося закрити пропозицію (токену може бракувати права Issues: Read and write). Закрийте її на github.com вручну.");
     loadReqs();
   }

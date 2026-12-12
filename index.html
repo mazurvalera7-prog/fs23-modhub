@@ -406,7 +406,16 @@ $("sugForm").addEventListener("submit", (e) => {
   const get = () => { try { return localStorage.getItem("myLogin") || ""; } catch { return ""; } };
   const put = (v) => { try { localStorage.setItem("myLogin", v); } catch {} };
   async function status(q) {
-    if (q.state === "closed") return ["✅ Додано на сайт (або розглянуто)", "ok"];
+    if (q.state === "closed") {
+      if (q.comments) {
+        try {
+          const cs = await fetch(`${API}/issues/${q.number}/comments?per_page=100`).then((r) => (r.ok ? r.json() : []));
+          const owner = String(CFG.OWNER).toLowerCase();
+          for (const c of cs.slice().reverse()) { const u = ((c.user && c.user.login) || "").toLowerCase(); if (u !== owner && !cfg.list.includes(u)) continue; const t = (c.body || "").trim(); if (/^(❌|\/no\b)/i.test(t)) return ["❌ Відхилено: " + esc(t.replace(/^(❌|\/no)\s*/i, "")), "no"]; break; }
+        } catch {}
+      }
+      return ["✅ Додано на сайт (або розглянуто)", "ok"];
+    }
     let last = {}, why = {};
     if (q.comments) {
       try {
