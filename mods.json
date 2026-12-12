@@ -2598,6 +2598,27 @@
       ],
       "createdAt": "2026-12-12T18:35:32.335Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "New Holland TDD PLUS",
+      "author": "KayaMods",
+      "version": "1.0.0.0",
+      "category": "tractorsS",
+      "description": "NEW HOLLAND TDD PLUS",
+      "filename": "FS22_NH_TDD.zip",
+      "size": 26806082,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_NH_TDD.zip",
+      "zipPath": null,
+      "image": "images/new-holland-tdd-plus-67e66c.jpg",
+      "screenshots": [
+        "images/new-holland-tdd-plus-f574e9.jpg",
+        "images/new-holland-tdd-plus-6151b8.jpg",
+        "images/new-holland-tdd-plus-e47312.jpg",
+        "images/new-holland-tdd-plus-bd0f75.jpg"
+      ],
+      "createdAt": "2026-12-12T18:41:14.440Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
