@@ -2704,6 +2704,27 @@
       ],
       "createdAt": "2026-12-12T18:49:14.292Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "235",
+      "author": "Matheus_Hupalo",
+      "version": "3.0.0.0",
+      "category": "tractorsS",
+      "description": "235",
+      "filename": "FS22_MF_235.zip",
+      "size": 25966347,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_MF_235.zip",
+      "zipPath": null,
+      "image": "images/235-c4c7ac.jpg",
+      "screenshots": [
+        "images/235-c2881f.jpg",
+        "images/235-1942e8.jpg",
+        "images/235-4f812d.jpg",
+        "images/235-334780.jpg"
+      ],
+      "createdAt": "2026-12-12T18:50:45.445Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
