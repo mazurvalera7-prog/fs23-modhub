@@ -2660,6 +2660,27 @@
       ],
       "createdAt": "2026-12-12T18:46:28.090Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "John Deere AOS",
+      "author": "EY Modding",
+      "version": "1.0.0.0",
+      "category": "tractorsS",
+      "description": "John Deere AOS Specs:\nBase Price: 7500 $\nPower: 18 hp\nTop Speed: 15 kph\n\nRecommended Mod:\nTrailed Lifter",
+      "filename": "FS22_JohnDeereAOS.zip",
+      "size": 3971333,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_JohnDeereAOS.zip",
+      "zipPath": null,
+      "image": "images/john-deere-aos-25edef.jpg",
+      "screenshots": [
+        "images/john-deere-aos-51f65a.jpg",
+        "images/john-deere-aos-5d1e2e.jpg",
+        "images/john-deere-aos-4d9c5b.jpg",
+        "images/john-deere-aos-d6ab40.jpg"
+      ],
+      "createdAt": "2026-12-12T18:47:35.384Z",
+      "addedBy": "mazurvalera7-prog"
     }
   ]
 }
