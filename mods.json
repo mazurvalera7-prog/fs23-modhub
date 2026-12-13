@@ -2745,6 +2745,24 @@
       ],
       "createdAt": "2026-12-12T19:40:30.907Z",
       "addedBy": "mazurvalera7-prog"
+    },
+    {
+      "title": "Unlu",
+      "author": "55RagnarModEkibi",
+      "version": "1.0.0.0",
+      "category": "plows",
+      "description": "Price: 22.000€\nMax. working speed: 14 kph\nRequired power: 105HP\nWorking Width: 2.55m",
+      "filename": "FS22_Unlu_Automatic_Plow.zip",
+      "size": 8572329,
+      "sha256": "",
+      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_Unlu_Automatic_Plow.zip",
+      "zipPath": null,
+      "image": "images/unlu-0d62ce.jpg",
+      "screenshots": [
+        "images/unlu-00f9ef.jpg"
+      ],
+      "createdAt": "2026-12-13T07:25:50.134Z",
+      "addedBy": "natasasikan38-hash"
     }
   ]
 }
