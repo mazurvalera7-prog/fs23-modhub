@@ -2763,29 +2763,6 @@
       ],
       "createdAt": "2026-12-13T07:25:50.134Z",
       "addedBy": "natasasikan38-hash"
-    },
-    {
-      "title": "Krasylivka",
-      "author": "Alexander_Tarasenko",
-      "version": "1.0.0.1",
-      "category": "maps",
-      "description": "Krasylivka is a small, but picturesque 2x map, made on real terrain.\nAdded new crops such as buckwheat, peas, and alfalfa. Added new animals. Some plots need to be bought in order for the triggers to appear and for you to see them on the map. In order for the apiary to work, you need to buy spawn pallets in the store, the store has a fashionable one.\n\n!!!Many thanks to mrHector, VX Mapping, neuluu and the MACA model for the objects provided!!!\n\nYou will find it on the map\n\nFields:\n48 fields from 0.272 to 35.511 Ha\n\nA house with a yard:\n– A small chicken coop\n– Small grain elevator\n– Canopy for any needs\n– Place for equipment\n– Starting technique (only at the easy level of the game)\n\nBig base:\n– Grain elevator\n– Automatic car wash\n– Gas station\n– Auto repair shop\n– A large hangar\n– Garage complex with two buildings (large and small) for 10 spaces\n– Large canopy for 6 places\n– Sewage pit for liquid waste\n\nAnimal husbandry:\n– Poultry factory\n– Pig complex\n– Cow farm\n– Sheepfold\n– Fish farming\n– The apiary\n\nProductions:\n– Sugar plant\n– Oil mill\n– Grain cleaning complex\n– Flour mill\n– Production of packaging\n– Woodworking shop\n– Carpentry shop\n– Bakery\n– Dairy shop\n– Production of lime\n– Production of fertilizers\n– Production of seeds\n– Production of monomix\n– Production of fodder for pigs\n– Bale shredder\n– Biogas complex\n\nPlaces of purchase:\n– Quarrying of stones\n– gas station\n– Buying and selling animals\n– A place to collect water from the lake\n– Water tower\n– A small water colu",
-      "filename": "FS22_Krasylivka.zip",
-      "size": 757474430,
-      "sha256": "",
-      "downloadUrl": "https://github.com/mazurvalera7-prog/fs23-modhub/releases/download/mods/FS22_Krasylivka.zip",
-      "zipPath": null,
-      "image": "images/krasylivka-622b33.jpg",
-      "screenshots": [
-        "images/krasylivka-f78896.jpg",
-        "images/krasylivka-fac856.jpg",
-        "images/krasylivka-e26835.jpg",
-        "images/krasylivka-29f786.jpg",
-        "images/krasylivka-a26e11.jpg",
-        "images/krasylivka-f24293.jpg"
-      ],
-      "createdAt": "2026-12-19T08:54:13.108Z",
-      "addedBy": "natasasikan38-hash"
     }
   ]
 }
